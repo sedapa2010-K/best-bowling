@@ -1,24 +1,40 @@
 // Makes the Android app's launch screens match Android 12+'s own round icon screen, so launch shows one steady icon:
-//  - res/drawable-*/splash.png: icons/launch.svg (the launcher icon cut to its circle) at 192dp per density
+//  - res/drawable-*/splash.png: icons/launch.svg (the launcher icon cut to its circle) at 192dp, centred, with the app
+//    name (icons/launch-name.png from make-launch-name.mjs) 22dp below it — the same layout as index.html's #launch
 //  - res/values(-v31)/styles.xml + manifest: launch theme whose system splash background is #1f3449
-// Usage: node tools/twa-splash.mjs <android project dir>   (needs `sharp`, see make-icons.mjs; run after make-twa.mjs)
+// Usage: node tools/twa-splash.mjs <android project dir>   (needs puppeteer-core, see make-launch-name.mjs; run after make-twa.mjs)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
-const require = createRequire(process.env.SHARP_FROM || import.meta.url);
-const sharp = require('sharp');
+const require = createRequire(process.env.PUPPETEER_FROM || import.meta.url);
+const puppeteer = require('puppeteer-core');
 const proj = process.argv[2];
 if (!proj) throw new Error('usage: node tools/twa-splash.mjs <android project dir>');
 const res = join(proj, 'app', 'src', 'main', 'res');
-const svg = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'icons', 'launch.svg'));
+const icons = join(dirname(fileURLToPath(import.meta.url)), '..', 'icons');
+const svg = readFileSync(join(icons, 'launch.svg'));
+const name = readFileSync(join(icons, 'launch-name.png'));
 
-const DP = 192;
+// Canvas in dp: the icon in the exact centre (where the system splash and the page put it), the name below,
+// and the same empty height above so the bitmap stays symmetric when Android and Chrome centre it.
+const ICON = 192, GAP = 22;
+const nw = name.readUInt32BE(16) / 4, nh = name.readUInt32BE(20) / 4; // PNG IHDR size; the name is drawn at 4x
+const W = Math.ceil(Math.max(ICON, nw) + 8), H = 2 * (ICON / 2 + GAP + nh);
+const page = `<!DOCTYPE html><html><head><style>html,body{margin:0;background:transparent;width:${W}px;height:${H}px;position:relative}
+img{position:absolute;display:block}</style></head><body>
+<img src="data:image/svg+xml;base64,${svg.toString('base64')}" style="width:${ICON}px;height:${ICON}px;left:${(W - ICON) / 2}px;top:${(H - ICON) / 2}px">
+<img src="data:image/png;base64,${name.toString('base64')}" style="width:${nw}px;height:${nh}px;left:${(W - nw) / 2}px;top:${H / 2 + ICON / 2 + GAP}px">
+</body></html>`;
+const b = await puppeteer.launch({ executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const p = await b.newPage();
 for (const [dir, scale] of [['mdpi', 1], ['hdpi', 1.5], ['xhdpi', 2], ['xxhdpi', 3], ['xxxhdpi', 4]]) {
-  const px = Math.round(DP * scale);
-  await sharp(svg, { density: 72 * px / 405 * 4 }).resize(px, px).png().toFile(join(res, `drawable-${dir}`, 'splash.png'));
+  await p.setViewport({ width: W, height: H, deviceScaleFactor: scale });
+  await p.setContent(page, { waitUntil: 'load' });
+  await p.screenshot({ path: join(res, `drawable-${dir}`, 'splash.png'), omitBackground: true, clip: { x: 0, y: 0, width: W, height: H } });
 }
+await b.close();
 
 // The launcher activity's own window is painted navy with the round icon in the middle (opaque, no open animation),
 // so every hand-off — system splash -> launcher -> Chrome's copy of the splash -> page — happens over the same picture

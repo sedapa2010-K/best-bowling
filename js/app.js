@@ -68,14 +68,19 @@
       light: '라이트', dark: '다크', system: '시스템',
       data: '데이터 관리', dataNote: '모든 기록은 서버 없이 이 휴대폰에만 저장돼요. 휴대폰을 바꾸기 전에 백업 파일을 내보내 주세요.',
       exportData: '백업 파일 내보내기', saveBackup: '백업 저장', importData: '백업 파일 가져오기', resetData: '모든 데이터 삭제',
-      confirmImport: '백업 파일로 현재 데이터를 덮어쓸까요?', imported: '백업을 불러왔어요', badFile: '올바른 백업 파일이 아니에요',
+      imported: '백업을 불러왔어요', badFile: '올바른 백업 파일이 아니에요',
       confirmReset: '모든 멤버와 기록을 삭제할까요?\n되돌릴 수 없어요.', resetDone: '모든 데이터를 삭제했어요', exported: '백업 파일을 저장했어요',
       savedImg: '이미지를 저장했어요', shareFallback: '공유를 지원하지 않아 이미지로 저장했어요', longPress: '이미지를 길게 눌러 사진에 저장하세요',
       storageErr: '저장 공간이 부족해 저장하지 못했어요', scoreMax: '점수는 300점까지예요', frameStats: '프레임 분석', frameGamesN: '프레임 입력 {0}게임', frameStatsEmpty: '프레임별로 입력한 게임이 있으면 스트라이크·스페어·클린 게임 같은 분석이 여기에 보여요.', strikeRate: '스트라이크', spareRate: '스페어 처리', openPerGame: '게임당 오픈', openTotal: '오픈 {0}회', splitMade: '스플릿 처리', frameOnly: '프레임 입력만 · 연습 제외', kpTurnLabel: '키패드 순서', kpTurnGame: '한 사람씩', kpTurnFrame: '프레임마다 교대', kpTurnFrameHint: '한 프레임을 마치면 다음 사람으로 넘어가요', openShort: '오픈', splitShort: '스플릿', fee: '경기비 {0} · 신발비 {1}',
       cleanGames: '클린 게임', firstBall: '첫 투구 평균', firstBallSub: '프레임당 쓰러뜨린 핀',
       hcTitle: '핸디 자동 계산', hcBase: '기준 점수', hcPct: '비율 (%)', hcGames: '최근 게임 수', hcFormula: '핸디 = (기준 점수 − 최근 평균) × 비율 · 0~{0}', hcNote: '바꾼 핸디는 앞으로 추가하는 참가자부터 쓰여요. 이미 저장된 기록의 핸디는 그대로예요.', hcApply: '적용', hcApplyAll: '모두 적용', hcApplied: '{0}명의 핸디를 바꿨어요', hcNone: '바꿀 핸디가 없어요', hcConfirm: '{0}명의 핸디를 제안값으로 바꿀까요?', hcRow: '평균 {0} · {1}게임', hcNoGames: '기록 없음', hcSame: '같음',
-      recTitle: '개인 기록 · 배지', recAll: '전체 기간 기준 · 연습 게임 제외', recBest: '개인 최고점', recBestDay: '하루 최고 합계', recOver: '{0}점 이상', recPerfect: '퍼펙트 게임', recPlus50: '평균 +50점', recPlus50Sub: '그때까지 평균 기준', recFirstOn: '첫 달성 {0}', recNotYet: '아직', recTurkey: '터키 게임', recStreak: '최다 연속 스트라이크 {0}', recClean: '클린 게임', recCleanSub: '{0}게임 중', recSplit: '스플릿 처리', recXXX: '10프레임 XXX', recFrameNote: '여기부터는 프레임 입력이 끝난 게임 기준', recGamesN: '{0}게임',
+      recTitle: '개인 기록 · 배지', recAll: '전체 기간 기준 · 연습 게임 제외', recBest: '개인 최고점', recBestDay: '하루 최고 합계', recOver: '{0}점 이상', recPerfect: '퍼펙트 게임', recPlus50: '평균 +50점', recPlus50Sub: '그때까지 평균 기준', recFirstOn: '첫 달성 {0}', recTurkey: '터키 게임', recStreak: '최다 연속 스트라이크 {0}', recClean: '클린 게임', recCleanSub: '{0}게임 중', recSplit: '스플릿 처리', recXXX: '10프레임 XXX', recFrameNote: '여기부터는 프레임 입력이 끝난 게임 기준', recGamesN: '{0}게임',
       todayRec: '오늘의 기록', dayRec: '이날의 기록', evPb: '개인 최고점 {0}', evFirst: '첫 {0}점 돌파', evPerfect: '퍼펙트 게임!', evBestDay: '하루 최고 합계 {0}', evPlus50: '평균보다 +{0}점', evTurkey: '터키', evBagger: '{0}배거', evClean: '클린 게임', evSplit: '스플릿 처리', evXXX: '10프레임 올 스트라이크',
+      teamAuto: '평균으로 팀 자동 편성', teamAutoHint: '최근 평균 + 핸디로 팀 합계가 비슷하게 나눠요. 다시 누르면 다른 조합을 보여줘요.', teamAutoConfirm: '이미 입력한 점수가 있어요. 팀을 다시 나누면 팀전 결과가 바뀌어요. 계속할까요?', teamAutoDone: '게임당 예상 · {0}', teamAutoNeed: '참가자가 팀 수보다 많아야 해요',
+      attTitle: '출석', attNote: '모임 {0}회 기준', attDays: '참석', attRate: '참석률', attLast: '최근 참석', attDaysAgo: '{0}일 전', attToday: '오늘', attNever: '–', attEmpty: '이 기간에는 모임 기록이 없어요',
+      importAsk: '백업 파일을 어떻게 불러올까요?\n\n합치기: 지금 기록은 그대로 두고, 백업에만 있는 회원과 날짜를 더해요. 같은 날짜는 더 최근에 고친 기록을 남겨요.\n\n덮어쓰기: 지금 데이터를 모두 지우고 백업으로 바꿔요.', importMerge: '합치기', importReplace: '덮어쓰기', merged: '합쳤어요 · 회원 {0}명 · 기록 {1}일 추가 · {2}일 갱신', mergedNone: '새로 더할 기록이 없어요',
+      infoTitle: '경기 메모', infoCenter: '볼링장', infoLane: '레인', infoOil: '오일 패턴', infoNote: '메모', infoCenterPh: '예: 행복볼링장', infoLanePh: '예: 7-8', infoOilPh: '예: 하우스 42ft', infoNotePh: '레인 상태, 느낀 점…', infoHint: '볼링장을 적어 두면 통계 탭에서 볼링장별 평균을 볼 수 있어요.',
+      bcTitle: '볼링장별 평균', recSeries: '3게임 시리즈 최고', recSeriesSub: '{0} · G{1}–{2}', rec600: '600 시리즈',
     },
     en: {
       tabRecord: 'Scores', tabMembers: 'Members', tabCost: 'Settle', tabStats: 'Stats', tabSettings: 'Settings',
@@ -126,14 +131,19 @@
       light: 'Light', dark: 'Dark', system: 'System',
       data: 'Data', dataNote: 'All records stay on this phone only — there is no server. Export a backup before switching phones.',
       exportData: 'Export backup', saveBackup: 'Save backup', importData: 'Import backup', resetData: 'Erase all data',
-      confirmImport: 'Replace current data with this backup?', imported: 'Backup imported', badFile: 'Not a valid backup file',
+      imported: 'Backup imported', badFile: 'Not a valid backup file',
       confirmReset: 'Delete all members and records?\nThis cannot be undone.', resetDone: 'All data erased', exported: 'Backup saved',
       savedImg: 'Image saved', shareFallback: 'Sharing isn\'t supported, so the image was saved', longPress: 'Long-press the image to save it to Photos',
       storageErr: 'Storage is full — could not save', scoreMax: 'Scores go up to 300', frameStats: 'Frame analysis', frameGamesN: 'Frame games: {0}', frameStatsEmpty: 'Enter games frame by frame to see strikes, spares, clean games and more here.', strikeRate: 'Strikes', spareRate: 'Spares', openPerGame: 'Opens per game', openTotal: '{0} opens', splitMade: 'Splits made', frameOnly: 'Frame entries · no practice', kpTurnLabel: 'Keypad order', kpTurnGame: 'One bowler', kpTurnFrame: 'Each frame', kpTurnFrameHint: 'Moves to the next bowler after each frame', openShort: 'Opens', splitShort: 'Splits', fee: 'Game {0} · Shoes {1}',
       cleanGames: 'Clean games', firstBall: 'First-ball avg', firstBallSub: 'pins per frame',
       hcTitle: 'Auto handicap', hcBase: 'Base score', hcPct: 'Percent', hcGames: 'Recent games', hcFormula: 'Handicap = (base − recent average) × percent · 0–{0}', hcNote: 'New handicaps apply to players added from now on. Saved records keep theirs.', hcApply: 'Apply', hcApplyAll: 'Apply all', hcApplied: 'Updated {0} handicap(s)', hcNone: 'Nothing to change', hcConfirm: 'Change {0} handicap(s) to the suggested values?', hcRow: 'Avg {0} · {1} g', hcNoGames: 'No games', hcSame: 'Same',
-      recTitle: 'Records & badges', recAll: 'All time · practice games left out', recBest: 'High game', recBestDay: 'Best day total', recOver: '{0}+ games', recPerfect: 'Perfect games', recPlus50: 'Avg +50', recPlus50Sub: 'vs. average so far', recFirstOn: 'First {0}', recNotYet: 'Not yet', recTurkey: 'Turkey games', recStreak: 'Best streak {0}', recClean: 'Clean games', recCleanSub: 'of {0} games', recSplit: 'Splits made', recXXX: '10th-frame XXX', recFrameNote: 'From here: finished frame-by-frame games', recGamesN: '{0} g',
+      recTitle: 'Records & badges', recAll: 'All time · practice games left out', recBest: 'High game', recBestDay: 'Best day total', recOver: '{0}+ games', recPerfect: 'Perfect games', recPlus50: 'Avg +50', recPlus50Sub: 'vs. average so far', recFirstOn: 'First {0}', recTurkey: 'Turkey games', recStreak: 'Best streak {0}', recClean: 'Clean games', recCleanSub: 'of {0} games', recSplit: 'Splits made', recXXX: '10th-frame XXX', recFrameNote: 'From here: finished frame-by-frame games', recGamesN: '{0} g',
       todayRec: "Today's records", dayRec: "Day's records", evPb: 'New high game {0}', evFirst: 'First {0}+ game', evPerfect: 'Perfect game!', evBestDay: 'Best day total {0}', evPlus50: '+{0} over average', evTurkey: 'Turkey', evBagger: '{0}-bagger', evClean: 'Clean game', evSplit: 'Split converted', evXXX: 'Strike-out in the 10th',
+      teamAuto: 'Balance teams by average', teamAutoHint: 'Splits players so team totals (recent average + handicap) come out even. Tap again for another mix.', teamAutoConfirm: 'Scores are already entered. New teams change the team results. Continue?', teamAutoDone: 'Expected per game · {0}', teamAutoNeed: 'Need more players than teams',
+      attTitle: 'Attendance', attNote: '{0} meetups', attDays: 'Days', attRate: 'Rate', attLast: 'Last seen', attDaysAgo: '{0}d ago', attToday: 'Today', attNever: '–', attEmpty: 'No meetups in this period',
+      importAsk: 'How should this backup be loaded?\n\nMerge: keeps your records and adds members and dates only in the backup. On the same date the more recently edited record stays.\n\nReplace: deletes current data and uses the backup.', importMerge: 'Merge', importReplace: 'Replace', merged: 'Merged · {0} members · {1} days added · {2} updated', mergedNone: 'Nothing new to add',
+      infoTitle: 'Session notes', infoCenter: 'Center', infoLane: 'Lanes', infoOil: 'Oil pattern', infoNote: 'Notes', infoCenterPh: 'e.g. Sunset Lanes', infoLanePh: 'e.g. 7-8', infoOilPh: 'e.g. House 42ft', infoNotePh: 'Lane conditions, thoughts…', infoHint: 'Note the center to see your averages by center on the stats tab.',
+      bcTitle: 'By center', recSeries: 'Best 3-game series', recSeriesSub: '{0} · G{1}–{2}', rec600: '600 series',
     },
   };
   const WD = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
@@ -154,10 +164,15 @@
   const capMoney = (v, kind) => Math.min(MONEY_MAX[kind], money(v, 0));
   const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
   const entries = (o) => (isObj(o) ? Object.keys(o).map((k) => [k, o[k]]) : []);
+  const INFO_KEYS = ['center', 'lane', 'oil', 'note'];
+  const INFO_MAX = { center: 30, lane: 12, oil: 30, note: 200 };
   function cleanSession(date, x) {
     const teamCount = clampInt(x.teamCount, 2, 4, 2);
     const players = (Array.isArray(x.players) ? x.players : []).filter((q) => isObj(q) && ID_RE.test(q.id))
       .map((q) => ({ id: q.id, name: str(q.name, 40), hdcp: clampInt(q.hdcp, 0, HDCP_MAX), team: clampInt(q.team, 0, teamCount - 1) }));
+    // Day notes: bowling centre, lanes, oil pattern, free memo (each optional)
+    const info = {};
+    if (isObj(x.info)) INFO_KEYS.forEach((k) => { const v = str(x.info[k], INFO_MAX[k]); if (v) info[k] = v; });
     const games = (Array.isArray(x.games) ? x.games : []).slice(0, 50).filter(isObj).map((g) => {
       const ent = {};
       entries(g.entries).forEach(([id, e]) => {
@@ -177,6 +192,7 @@
       date, teamMode: !!x.teamMode, teamCount, firstPractice: !!x.firstPractice,
       teamNames: (Array.isArray(x.teamNames) ? x.teamNames : []).slice(0, 4).map((n) => str(n, 12)),
       players, games, active: clampInt(x.active, 0, games.length - 1), updatedAt: clampInt(x.updatedAt, 0, 1e15),
+      ...(Object.keys(info).length ? { info } : {}),
     };
   }
   function cleanCost(date, x) {
@@ -235,7 +251,7 @@
     calOpen: false,    // month calendar expanded
     kp: null,          // { pid } while the frame keypad is open
     roster: null,      // { date, open }: participants card expanded or folded to a summary for that date
-    statOpen: { order: true, all: true, rec: true }, // foldable cards that are open: stats 'order' / 'all' / 'rec'; members 'hc' (folded until opened)
+    statOpen: { order: true, all: true, rec: true, att: true }, // foldable cards that are open: stats 'order' / 'all' / 'rec' / 'att'; members 'hc' and record 'info' (folded until opened)
     kpScroll: false,
     editId: null,      // member being edited
     statId: null,      // member shown on the stats tab
@@ -286,6 +302,8 @@
     calendar: '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
     down: '<path d="M6 9l6 6 6-6"/>',
     up: '<path d="M18 15l-6-6-6 6"/>',
+    shuffle: '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+    mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
   };
   // The winner's crown in colour (three points with balls, a band with gems), shared by the app (SVG) and the
   // share images (canvas, drawCrown) so both look the same. Coordinates are in a 24×24 box.
@@ -454,7 +472,7 @@
   // Saved records from past days are read-only until the user taps "Edit" (ui.unlocked holds that date).
   const isPastRecord = (s) => hasRecord(s) && s.date < ymd(new Date());
   const isLocked = (s) => isPastRecord(s) && ui.unlocked !== s.date;
-  const EDIT_ACTS = new Set(['togglePlayer', 'quickAdd', 'matchMode', 'teamCount', 'cycleTeam', 'setTeam', 'editTeamName', 'saveTeamName',
+  const EDIT_ACTS = new Set(['togglePlayer', 'quickAdd', 'matchMode', 'teamCount', 'cycleTeam', 'setTeam', 'teamAuto', 'editTeamName', 'saveTeamName',
     'addGame', 'delGame', 'mode', 'openKp', 'kp', 'practice', 'delRecord']);
   // A team's display name: the custom name set for that day, or "A팀" / "Team A".
   const teamLabel = (s, ti) => (s.teamNames && s.teamNames[ti]) || t('teamName', TEAMS[ti]);
@@ -559,7 +577,7 @@
     const locked = isLocked(sess());
     sec.classList.toggle('locked', locked);
     if (!locked) return;
-    $$('input', sec).forEach((i) => { i.readOnly = true; });
+    $$('input, textarea', sec).forEach((i) => { i.readOnly = true; });
     // aria-disabled, not disabled: a disabled button swallows the tap, and the tap should say "tap Edit" (lockedNudge)
     $$('[data-act]', sec).forEach((b) => { if (EDIT_ACTS.has(b.dataset.act) && 'disabled' in b && !b.disabled) b.setAttribute('aria-disabled', 'true'); });
   }
@@ -696,7 +714,9 @@
             <span class="label">${t('teamCount')}</span>
             <div class="stepper"><button data-act="teamCount" data-d="-1">−</button><b>${s.teamCount}</b><button data-act="teamCount" data-d="1">+</button></div>
           </div>
-          <p class="hint" style="margin-top:6px">${t('teamHint')}</p>`;
+          <p class="hint" style="margin-top:6px">${t('teamHint')}</p>
+          <button class="btn ghost block team-auto" data-act="teamAuto">${ic('shuffle')}${t('teamAuto')}</button>
+          <p class="hint team-auto-hint">${t('teamAutoHint')}</p>`;
         for (let ti = 0; ti < s.teamCount; ti++) {
           const ps = playersByName(s).filter((p) => p.team === ti);
           const moves = (p) => `<div class="tmove">${TEAMS.slice(0, s.teamCount).map((L, j) =>
@@ -822,6 +842,25 @@
       <tr class="vsum"><th class="rl">${t('total')}</th>${st.map((x) => `<td class="tot">${x.total}</td>`).join('')}</tr>
       <tr><th class="rl">${t('avg')}</th>${st.map((x) => `<td>${x.avg}</td>`).join('')}</tr></tbody></table></div>`;
   }
+  // Session notes: centre, lanes, oil pattern, memo. Typing saves without a re-render; centre and oil pattern
+  // suggest what earlier records used.
+  function infoCardHTML(s) {
+    const info = s.info || {};
+    const sum = [info.center, info.lane && `${t('infoLane')} ${info.lane}`, info.oil].filter(Boolean).join(' · ');
+    const head = `<div class="card-h"><h3>${ic('mapPin')}${t('infoTitle')}</h3>${foldBtn('info')}</div>`;
+    if (!ui.statOpen.info) return `<div class="card info-card">${head}${sum ? `<p class="info-sum">${esc(sum)}</p>` : ''}</div>`;
+    const all = Object.values(db.sessions);
+    const opts = (vals) => [...new Set(vals.filter(Boolean))].sort(byName).map((v) => `<option value="${esc(v)}"></option>`).join('');
+    const f = (k, wide) => `<div class="${wide ? 'wide' : ''}"><label class="field-l" for="inf-${k}">${t('info' + k[0].toUpperCase() + k.slice(1))}</label>
+      <input id="inf-${k}" class="field" maxlength="${INFO_MAX[k]}" data-inp="info" data-k="${k}" value="${esc(info[k] || '')}" placeholder="${t('info' + k[0].toUpperCase() + k.slice(1) + 'Ph')}"${k === 'center' || k === 'oil' ? ` list="dl-${k}"` : ''} autocomplete="off"></div>`;
+    return `<div class="card info-card">${head}
+      <div class="info-grid">${f('center', true)}${f('lane')}${f('oil')}
+        <div class="wide"><label class="field-l" for="inf-note">${t('infoNote')}</label>
+        <textarea id="inf-note" class="field info-note" rows="2" maxlength="${INFO_MAX.note}" data-inp="info" data-k="note" placeholder="${t('infoNotePh')}">${esc(info.note || '')}</textarea></div></div>
+      <datalist id="dl-center">${opts(all.map((x) => x.info && x.info.center))}</datalist>
+      <datalist id="dl-oil">${opts(all.map((x) => x.info && x.info.oil))}</datalist>
+      <p class="hint">${t('infoHint')}</p></div>`;
+  }
   function renderRecord() {
     const s = sess();
     let h = calendarHTML() + recentHTML();
@@ -836,6 +875,7 @@
     if (s.players.length) {
       h += gameCard(s);
       h += `<div class="card" id="summary">${summaryInner(s)}</div><div id="dayFrames">${dayFramesHTML(s)}</div><div id="dayBadges">${dayBadgesHTML(s)}</div>
+        ${infoCardHTML(s)}
         <div class="autosave">${ic('shield')}${t('autosave')}</div>
         <div class="actions">
           <button class="btn ghost" data-act="recImg" data-mode="save">${ic('download')}${t('saveImage')}</button>
@@ -968,13 +1008,18 @@
   // Suggested handicap per member: (base − average of the last N games) × percent, rounded, within 0–HDCP_MAX.
   // Practice games are left out; the member's stored handicap changes only when the user applies it.
   const hcCfg = () => db.settings.hdcpCalc || { base: 200, pct: 80, games: 20 };
-  function hcSuggest(id) {
-    const c = hcCfg(), sc = [];
+  // Every scored game of a member over all time, oldest first, practice games left out.
+  function memberScores(id) {
+    const sc = [];
     Object.values(db.sessions).sort((a, b) => a.date.localeCompare(b.date)).forEach((s) => {
       if (!s.players.some((p) => p.id === id)) return;
       usedGames(s).forEach((g, gi) => { const v = entryScore(g, id); if (v !== null && !isPractice(s, gi)) sc.push(v); });
     });
-    const last = sc.slice(-c.games);
+    return sc;
+  }
+  function hcSuggest(id) {
+    const c = hcCfg();
+    const last = memberScores(id).slice(-c.games);
     if (!last.length) return null;
     const avg = last.reduce((a, b) => a + b, 0) / last.length;
     return { avg: Math.round(avg), n: last.length, hd: toHdcp(Math.round((Math.max(0, c.base - avg) * c.pct) / 100)) };
@@ -1227,7 +1272,7 @@
       usedGames(s).forEach((g, gi) => {
         const v = entryScore(g, id);
         const prac = isPractice(s, gi);
-        if (v !== null && (withPractice || !prac)) out.push({ date: s.date, gi, score: v, hdcp: toInt(p.hdcp), prac });
+        if (v !== null && (withPractice || !prac)) out.push({ date: s.date, gi, score: v, hdcp: toInt(p.hdcp), prac, center: (s.info && s.info.center) || '' });
       });
     });
     return out;
@@ -1317,16 +1362,32 @@
       </div></div>`;
   }
 
+  // Stats tab: the member's averages by bowling centre in the period (games on days with a centre noted).
+  function centerCard(games) {
+    const map = new Map();
+    games.forEach((g) => { if (g.center) (map.get(g.center) || map.set(g.center, []).get(g.center)).push(g.score); });
+    const rows = [...map].map(([label, sc]) => ({ label, sc, avg: avgOf(sc) })).sort((a, b) => b.sc.length - a.sc.length || b.avg - a.avg);
+    if (!rows.length) return '';
+    const best = Math.max(...rows.map((r) => r.avg));
+    return `<div class="card bc-card"><div class="card-h"><h3>${ic('mapPin')}${t('bcTitle')}</h3></div>
+      <div class="order-list">${rows.map((r) => `<div class="order-row bc-row">
+        <span class="order-n">${esc(r.label)}</span>
+        <div class="order-bar"><i style="width:${(r.avg / 300) * 100}%"></i></div>
+        <span class="order-v ${rows.length > 1 && r.avg === best ? 'best' : ''}">${r.avg}</span>
+        <small>${t('highShort', Math.max(...r.sc))} · ${r.sc.length}${t('gUnit')}</small></div>`).join('')}</div></div>`;
+  }
+
   /* ───────── Personal records & badges ───────── */
   // A member's records over all time (practice games excluded), walked in date order so each game is compared with
   // the games before it. Score badges use every game; frame badges (turkey, clean, split, 10th XXX) only finished
   // frame-by-frame games. `events` lists what each game achieved (for the record tab's "today's records").
   function memberRecords(id) {
-    const R = { n: 0, best: null, bestDay: null, over: {}, plus50: 0, frameGames: 0, turkeys: 0, streak: 0, clean: 0, splitMade: 0, xxx: 0, events: [] };
+    const R = { n: 0, best: null, bestDay: null, series: null, s600: null, over: {}, plus50: 0, frameGames: 0, turkeys: 0, streak: 0, clean: 0, splitMade: 0, xxx: 0, events: [] };
     let sum = 0;
     Object.values(db.sessions).sort((a, b) => a.date.localeCompare(b.date)).forEach((s) => {
       if (!s.players.some((p) => p.id === id)) return;
       let day = 0, dayN = 0;
+      const dayGames = []; // [game index, score] of the day's counted games, for 3-game series
       usedGames(s).forEach((g, gi) => {
         const v = entryScore(g, id);
         if (v === null || isPractice(s, gi)) return;
@@ -1348,9 +1409,19 @@
           if (isXXX(e.rolls)) { R.xxx++; ev('xxx', 1); }
         }
         if (!R.best || v > R.best.score) R.best = { score: v, date: s.date, gi };
-        R.n++; sum += v; day += v; dayN++;
+        R.n++; sum += v; day += v; dayN++; dayGames.push([gi, v]);
       });
       if (!dayN) return;
+      // 3-game series: any three games in a row on one day (practice game and unscored games skipped).
+      let dayBest = null;
+      for (let i = 0; i + 2 < dayGames.length; i++) {
+        const tot = dayGames[i][1] + dayGames[i + 1][1] + dayGames[i + 2][1];
+        if (!dayBest || tot > dayBest.sum) dayBest = { sum: tot, date: s.date, g1: dayGames[i][0] + 1, g3: dayGames[i + 2][0] + 1 };
+      }
+      if (dayBest) {
+        if (!R.series || dayBest.sum > R.series.sum) R.series = dayBest;
+        if (dayBest.sum >= 600) (R.s600 = R.s600 || { date: s.date, n: 0 }).n++;
+      }
       if (R.bestDay && day > R.bestDay.sum) R.events.push({ date: s.date, gi: -1, type: 'bestDay', value: day });
       if (!R.bestDay || day > R.bestDay.sum) R.bestDay = { sum: day, games: dayN, date: s.date };
     });
@@ -1361,12 +1432,14 @@
     const R = memberRecords(id);
     if (!R.n) return '';
     const tile = (label, val, sub, on, fr) => `<div class="rec-tile${on ? '' : ' off'}${fr ? ' fr' : ''}"><small>${label}</small><b>${val}</b><span>${sub}</span></div>`;
-    const over = (th) => { const o = R.over[th]; return tile(th === 300 ? t('recPerfect') : t('recOver', th), o ? o.n : 0, o ? t('recFirstOn', dotDate(o.date)) : t('recNotYet'), !!o); };
+    const over = (th) => { const o = R.over[th]; return tile(th === 300 ? t('recPerfect') : t('recOver', th), o ? o.n : 0, o ? t('recFirstOn', dotDate(o.date)) : '', !!o); };
     const count = (label, n, sub) => tile(label, n, sub, n > 0, true);
     return `<div class="card rec-card"><div class="card-h"><h3>${ic('crown')}${t('recTitle')}</h3>${foldBtn('rec')}</div>
       ${!ui.statOpen.rec ? '' : `<p class="rec-note top">${ic('calendar')}${t('recAll')}</p><div class="rec-grid">
         ${tile(t('recBest'), R.best.score, `${dotDate(R.best.date)} · G${R.best.gi + 1}`, true)}
         ${tile(t('recBestDay'), R.bestDay.sum, `${dotDate(R.bestDay.date)} · ${t('recGamesN', R.bestDay.games)}`, true)}
+        ${R.series ? tile(t('recSeries'), R.series.sum, t('recSeriesSub', dotDate(R.series.date), R.series.g1, R.series.g3), true) : tile(t('recSeries'), '–', '', false)}
+        ${tile(t('rec600'), R.s600 ? R.s600.n : 0, R.s600 ? t('recFirstOn', dotDate(R.s600.date)) : '', !!R.s600)}
         ${over(200)}${over(250)}${over(300)}
         ${tile(t('recPlus50'), R.plus50, t('recPlus50Sub'), R.plus50 > 0)}
       </div>
@@ -1478,7 +1551,7 @@
       `<button class="chip ${m.id === ui.statId ? 'on' : ''}" data-act="statPick" data-id="${esc(m.id)}">${esc(m.name)}<small>${games.length}</small></button>`).join('')}</div>`;
 
     const m = memberById(ui.statId), games = memberGames(m.id), scores = games.map((g) => g.score);
-    if (!games.length) return h + `<div class="empty">${ui.statPeriod === 'all' ? t('noStats') : t('noStatsPeriod')}</div>` + leaderboard(withGames);
+    if (!games.length) return h + `<div class="empty">${ui.statPeriod === 'all' ? t('noStats') : t('noStatsPeriod')}</div>` + leaderboard(withGames) + attendanceCard();
     const sessions = bySession(games);
     const sd = (k) => dateShort(k).main;
     h += `<div class="card hero">
@@ -1527,7 +1600,31 @@
           </tbody></table></div><p class="hint" style="margin-top:8px">${t('tapRowHint')}</p></div>`;
     }
     // Then what doesn't depend on the by-game / by-date switch: frame analysis (period), records (all time), ranking (period).
-    return h + frameStatsCard(m.id) + recordsCard(m.id) + leaderboard(withGames);
+    return h + frameStatsCard(m.id) + centerCard(games) + recordsCard(m.id) + leaderboard(withGames) + attendanceCard();
+  }
+  // Attendance in the stats period: meetups are days up to today with at least one score (rosters made ahead are left out);
+  // a member attended when they are on that day's player list. "Last seen" looks at all time.
+  function attendanceCard() {
+    if (!db.members.length) return '';
+    const from = periodFrom(), today = ymd(new Date());
+    const past = Object.values(db.sessions).filter((s) => hasRecord(s) && s.date <= today && s.games.some((g) => gameHasScore(s, g)));
+    const days = past.filter((s) => s.date >= from);
+    const head = `<div class="card-h"><h3>${ic('calendar')}${t('attTitle')}${days.length ? `<span class="muted rs-n">${t('attNote', days.length)}</span>` : ''}</h3>${foldBtn('att')}</div>`;
+    if (!ui.statOpen.att) return `<div class="card att-card">${head}</div>`;
+    if (!days.length) return `<div class="card att-card">${head}<p class="hint">${t('attEmpty')}</p></div>`;
+    const last = {};
+    past.forEach((s) => s.players.forEach((p) => { if (!last[p.id] || s.date > last[p.id]) last[p.id] = s.date; }));
+    const ago = (k) => { if (!k) return t('attNever'); const d = Math.round((parseYmd(today) - parseYmd(k)) / 864e5); return d ? t('attDaysAgo', d) : t('attToday'); };
+    const rows = db.members.map((m) => ({ m, n: days.filter((s) => s.players.some((p) => p.id === m.id)).length, last: last[m.id] || '' }))
+      .sort((a, b) => b.n - a.n || b.last.localeCompare(a.last) || byName(a.m.name, b.m.name));
+    const top = rows[0].n;
+    return `<div class="card att-card">${head}
+      <div class="tbl-wrap"><table class="tbl att-tbl"><thead><tr><th class="nm">${t('name')}</th><th>${t('attDays')}</th><th class="att-rate">${t('attRate')}</th><th>${t('attLast')}</th></tr></thead><tbody>
+      ${rows.map((x) => `<tr class="link-row ${x.m.id === ui.statId ? 'sel' : ''}" data-act="statPick" data-id="${esc(x.m.id)}"><td class="nm">${esc(x.m.name)}</td>
+        <td class="${x.n && x.n === top ? 'tot' : x.n ? '' : 'dim'}">${x.n}</td>
+        <td class="att-rate"><span class="att-bar"><i style="width:${pct(x.n, days.length)}%"></i></span><b>${pct(x.n, days.length)}%</b></td>
+        <td class="dim">${ago(x.last)}</td></tr>`).join('')}
+      </tbody></table></div></div>`;
   }
   function leaderboard(withGames) {
     const rows = withGames.filter((x) => x.games.length).map(({ m, games }) => {
@@ -1579,7 +1676,7 @@
   }
 
   /* ───────── Documents (guide, policies) ───────── */
-  const APP_VERSION = '1.0.8'; // the Play Store app version (keep in step with appVersionName in tools/make-twa.mjs)
+  const APP_VERSION = '1.0.9'; // the Play Store app version (keep in step with appVersionName in tools/make-twa.mjs)
   const docOf = (k) => (window.BB_DOCS[lang()] || window.BB_DOCS.ko)[k];
   function showDoc(k) {
     const d = docOf(k), m = $('#modal');
@@ -1620,6 +1717,21 @@
         if (!b && e.target !== m) return;
         m.hidden = true; m.onclick = null;
         resolve(!!(b && b.dataset.r === '1'));
+      };
+    });
+  }
+  // A dialog with several choices: opts = [[value, label, style]], shown after Cancel. Resolves to a value, or null.
+  function choose(msg, opts) {
+    return new Promise((resolve) => {
+      const m = $('#modal');
+      m.innerHTML = `<div class="dialog" role="dialog"><p>${esc(msg)}</p><div class="btns n${opts.length + 1}">
+        <button class="btn ghost" data-r="">${t('cancel')}</button>${opts.map(([v, label, st]) => `<button class="btn ${st}" data-r="${esc(v)}">${esc(label)}</button>`).join('')}</div></div>`;
+      m.hidden = false;
+      m.onclick = (e) => {
+        const b = e.target.closest('[data-r]');
+        if (!b && e.target !== m) return;
+        m.hidden = true; m.onclick = null;
+        resolve((b && b.dataset.r) || null);
       };
     });
   }
@@ -2409,11 +2521,47 @@
       const json = JSON.parse(await file.text());
       const data = json && json.data ? json.data : json;
       if (!data || !Array.isArray(data.members) || typeof data.sessions !== 'object') throw new Error('bad');
-      if (!(await ask(t('confirmImport')))) return;
-      db = normalize(data);
-      save(); applyTheme(); ui.draft = ui.cdraft = null; render();
-      toast(t('imported'));
+      const how = await choose(t('importAsk'), [['replace', t('importReplace'), 'outline-red'], ['merge', t('importMerge'), 'gold']]);
+      if (how === 'merge') {
+        const r = mergeData(data);
+        save(); ui.draft = ui.cdraft = null; render();
+        toast(r.members || r.added || r.updated ? t('merged', r.members, r.added, r.updated) : t('mergedNone'));
+      } else if (how === 'replace') {
+        db = normalize(data);
+        save(); applyTheme(); ui.draft = ui.cdraft = null; render();
+        toast(t('imported'));
+      }
     } catch (e) { toast(t('badFile')); }
+  }
+  // Merge a backup into the current data (settings stay as they are). Backup members are matched to current ones
+  // by id, then by exact name, and their ids in the backup's records are rewritten to the matched member. A date
+  // only in the backup is added; a date in both keeps the record edited more recently (updatedAt). A cost sheet
+  // comes along when its date's record came from the backup, or when there is no sheet for that date yet.
+  function mergeData(raw) {
+    const inc = normalize(raw), idMap = {}, taken = new Set();
+    const r = { members: 0, added: 0, updated: 0 };
+    inc.members.forEach((m) => {
+      const same = memberById(m.id) || db.members.find((x) => x.name === m.name);
+      if (same) { idMap[m.id] = same.id; return; }
+      db.members.push(m); idMap[m.id] = m.id; r.members++;
+    });
+    const mapId = (id) => idMap[id] || id;
+    const uniq = (list) => list.filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i);
+    Object.values(inc.sessions).forEach((s) => {
+      if (!hasRecord(s)) return;
+      s.players = uniq(s.players.map((p) => ({ ...p, id: mapId(p.id) })));
+      s.games.forEach((g) => { const e = {}; Object.keys(g.entries).forEach((k) => { if (!e[mapId(k)]) e[mapId(k)] = g.entries[k]; }); g.entries = e; });
+      const cur = db.sessions[s.date];
+      if (!hasRecord(cur)) { db.sessions[s.date] = s; taken.add(s.date); r.added++; }
+      else if ((s.updatedAt || 0) > (cur.updatedAt || 0) && JSON.stringify(s) !== JSON.stringify(cur)) { db.sessions[s.date] = s; taken.add(s.date); r.updated++; }
+    });
+    Object.values(inc.costs).forEach((c) => {
+      c.rows = uniq(c.rows.map((x) => ({ ...x, id: mapId(x.id) })));
+      (c.extras || []).forEach((x) => { x.who = [...new Set(x.who.map(mapId))]; });
+      const cur = db.costs[c.date];
+      if ((taken.has(c.date) && c.rows.length) || !cur || !cur.rows.length) db.costs[c.date] = c;
+    });
+    return r;
   }
 
   /* ───────── Actions ───────── */
@@ -2434,6 +2582,66 @@
   function nextTeam(s) {
     const counts = Array.from({ length: s.teamCount }, (_, i) => s.players.filter((p) => p.team === i).length);
     return counts.indexOf(Math.min(...counts));
+  }
+  // Team auto-balance. Each player's strength is the average of their last 20 games (practice excluded; players
+  // with no games get the others' average, or 150) plus that day's handicap, since team totals include handicaps.
+  // Team sizes stay within one of each other. Many random starts are each filled greedily and then improved by
+  // swapping players between teams; one of the near-best splits that differs from the current one is picked,
+  // so tapping again shows another fair mix.
+  function balanceTeams(s) {
+    const T = s.teamCount, ps = s.players, n = ps.length;
+    const avgs = ps.map((p) => { const sc = memberScores(p.id).slice(-20); return sc.length ? sc.reduce((a, b) => a + b, 0) / sc.length : null; });
+    const known = avgs.filter((v) => v !== null);
+    const fill = known.length ? known.reduce((a, b) => a + b, 0) / known.length : 150;
+    const str = ps.map((p, i) => (avgs[i] === null ? fill : avgs[i]) + toInt(p.hdcp));
+    const sums = (a) => { const out = Array(T).fill(0); a.forEach((ti, i) => { out[ti] += str[i]; }); return out; };
+    const cost = (a) => { const sm = sums(a), mean = sm.reduce((x, y) => x + y, 0) / T; return sm.reduce((x, v) => x + (v - mean) ** 2, 0); };
+    const spread = (a) => { const sm = sums(a); return Math.max(...sm) - Math.min(...sm); };
+    // Same grouping regardless of team letters: number the teams in order of first appearance.
+    const key = (a) => { const m = {}; let k = 0; return a.map((ti) => (m[ti] ?? (m[ti] = k++))).join(','); };
+    const cands = [];
+    for (let trial = 0; trial < 60; trial++) {
+      const cap = Array.from({ length: T }, (_, ti) => Math.floor(n / T) + (ti < n % T ? 1 : 0));
+      const sm = Array(T).fill(0), a = Array(n).fill(0);
+      // Half the starts fill greedily (strongest first, with some jitter), half at random; both then improve by swaps.
+      const greedy = trial % 2 === 0;
+      const jit = ps.map((_, i) => str[i] + Math.random() * 30);
+      const order = ps.map((_, i) => i).sort(greedy ? (x, y) => jit[y] - jit[x] : () => Math.random() - 0.5);
+      order.forEach((i) => {
+        let best = -1;
+        if (greedy) { for (let ti = 0; ti < T; ti++) if (cap[ti] && (best < 0 || sm[ti] < sm[best])) best = ti; }
+        else { const open = cap.map((c, ti) => (c ? ti : -1)).filter((ti) => ti >= 0); best = open[Math.floor(Math.random() * open.length)]; }
+        a[i] = best; cap[best]--; sm[best] += str[i];
+      });
+      for (let improved = true; improved;) {
+        improved = false;
+        for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+          if (a[i] === a[j]) continue;
+          const before = cost(a);
+          [a[i], a[j]] = [a[j], a[i]];
+          if (cost(a) < before - 1e-9) improved = true; else [a[i], a[j]] = [a[j], a[i]];
+        }
+      }
+      cands.push({ a, spread: spread(a), key: key(a) });
+    }
+    // Distinct splits other than the current one, fairest first. Pick at random among those within 6 points per game
+    // of the fairest split found; if none is that close, take the fairest one that differs from the current split.
+    // Small groups often reach the same split from every start; one swap away from each split found gives the
+    // next fairest alternatives.
+    [...new Map(cands.map((c) => [c.key, c])).values()].forEach(({ a }) => {
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        if (a[i] === a[j]) continue;
+        const b = a.slice(); [b[i], b[j]] = [b[j], b[i]];
+        cands.push({ a: b, spread: spread(b), key: key(b) });
+      }
+    });
+    const bestSpread = Math.min(...cands.map((c) => c.spread));
+    const cur = key(ps.map((p) => p.team));
+    const seen = new Set([cur]);
+    const others = cands.sort((x, y) => x.spread - y.spread).filter((c) => !seen.has(c.key) && seen.add(c.key));
+    const close = others.filter((c) => c.spread <= bestSpread + 6);
+    const pick = close.length ? close[Math.floor(Math.random() * close.length)] : others[0] || cands[0];
+    return { assign: pick.a, sums: sums(pick.a) };
   }
 
   const actions = {
@@ -2511,6 +2719,15 @@
       commit(s); render();
     },
     setTeam(el) { const s = sess(), p = s.players.find((x) => x.id === el.dataset.id); p.team = toInt(el.dataset.t); commit(s); render(); },
+    async teamAuto() {
+      const s = sess();
+      if (s.players.length < s.teamCount) { toast(t('teamAutoNeed')); return; }
+      if (s.games.some((g) => gameHasScore(s, g)) && !(await ask(t('teamAutoConfirm')))) return;
+      const r = balanceTeams(s);
+      s.players.forEach((p, i) => { p.team = r.assign[i]; });
+      commit(s); render();
+      toast(t('teamAutoDone', r.sums.map((v, ti) => `${TEAMS[ti]} ${Math.round(v)}`).join(' · ')));
+    },
     cycleTeam(el) { const s = sess(), p = s.players.find((x) => x.id === el.dataset.id); p.team = (p.team + 1) % s.teamCount; commit(s); render(); },
     game(el) { const s = sess(); s.active = toInt(el.dataset.i); ui.kp = null; commit(s); renderKeepingGameTabs(); },
     addGame() { const s = sess(); s.games.push({ mode: curGame(s).mode, entries: {} }); s.active = s.games.length - 1; ui.kp = null; commit(s); render(); },
@@ -2644,7 +2861,7 @@
   window.addEventListener('error', (e) => { if (e.message) toast(`⚠ ${e.message}`); });
   window.addEventListener('unhandledrejection', (e) => { const r = e.reason; if (r && r.name !== 'AbortError') toast(`⚠ ${(r && r.message) || r}`); });
   document.addEventListener('click', (e) => {
-    if (ui.tab === 'record' && e.target.closest('#sess.locked input[readonly]')) { lockedNudge(); return; }
+    if (ui.tab === 'record' && e.target.closest('#sess.locked input[readonly], #sess.locked textarea[readonly]')) { lockedNudge(); return; }
     const el = e.target.closest('[data-act]');
     if (!el || el.disabled) return;
     if (ui.tab === 'record' && EDIT_ACTS.has(el.dataset.act) && isLocked(sess())) { lockedNudge(); return; }
@@ -2683,7 +2900,17 @@
     const el = e.target.closest('[data-inp]');
     if (!el) return;
     const k = el.dataset.inp;
-    if ((k === 'hdcp' || k === 'score') && isLocked(sess())) return;
+    if (['hdcp', 'score', 'info'].includes(k) && isLocked(sess())) return;
+    if (k === 'info') {
+      const s = sess(), key = el.dataset.k;
+      if (!s.players.length || !INFO_KEYS.includes(key)) return;
+      const v = el.value.trim().slice(0, INFO_MAX[key]);
+      s.info = s.info || {};
+      if (v) s.info[key] = v; else delete s.info[key];
+      if (!Object.keys(s.info).length) delete s.info;
+      commit(s);
+      return;
+    }
     if (k === 'hdcp') {
       const s = sess(), p = s.players.find((x) => x.id === el.dataset.id);
       if (!p) return;
@@ -2790,6 +3017,10 @@
 
   /* ───────── Boot ───────── */
   if (window.top !== window.self) { document.documentElement.innerHTML = ''; return; }
+  // Android launcher shortcuts (tools/twa-shortcuts.mjs) open ?tab=record|cost|stats; drop the query afterwards
+  const startTab = new URLSearchParams(location.search).get('tab');
+  if (['record', 'members', 'cost', 'stats', 'settings'].includes(startTab)) ui.tab = startTab;
+  if (location.search) history.replaceState(history.state, '', location.pathname + location.hash);
   applyTheme();
   render();
   if (!history.state || !history.state.bb) history.pushState({ bb: 1 }, '');

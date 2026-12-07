@@ -969,6 +969,7 @@ body.kp-open .toast { bottom: calc(340px + env(safe-area-inset-bottom)); }
 .rec-tile small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rec-tile b { display: block; font-size: 22px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1.25; }
 .rec-tile span { display: block; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1em; }
+.rec-tile span:empty::before { content: '\00a0'; } /* keeps the line when there is no date */
 .rec-tile.off { border-color: var(--line); }
 .rec-tile.off b { color: var(--muted); opacity: .6; }
 .rec-note { display: flex; align-items: center; gap: 6px; margin: 14px 0 8px; font-size: 11.5px; color: var(--muted); }
@@ -982,3 +983,25 @@ body.kp-open .toast { bottom: calc(340px + env(safe-area-inset-bottom)); }
 .badge-pill.fr { background: var(--surface2); border-color: var(--line-strong); }
 .badge-pill small { font-size: 11px; font-weight: 500; color: var(--muted); }
 .rec-note.top { margin: -2px 0 10px; }
+/* ───────── Record tab: team auto-balance ───────── */
+.btn.team-auto { margin-top: 12px; gap: 8px; }
+.btn.team-auto .ic { width: 18px; height: 18px; color: var(--gold); }
+.hint.team-auto-hint { margin: 6px 0 2px; }
+/* Dialog with three choices (backup import) */
+.dialog .btns.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dialog .btns.n3 .btn { padding: 0 6px; font-size: 14px; }
+/* ───────── Stats: attendance ───────── */
+.att-tbl td, .att-tbl th { white-space: nowrap; }
+.att-tbl td.att-rate { min-width: 96px; }
+.att-tbl td.att-rate b { display: inline-block; min-width: 34px; text-align: right; font-weight: 700; }
+.att-bar { display: inline-block; vertical-align: middle; width: 48px; height: 6px; margin-right: 6px; border-radius: 3px; background: var(--surface2); border: 1px solid var(--line); overflow: hidden; }
+.att-bar i { display: block; height: 100%; background: var(--gold); opacity: .75; }
+/* ───────── Record tab: session notes ───────── */
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.info-grid .wide { grid-column: 1 / -1; }
+.field.info-note { height: auto; min-height: 64px; padding: 10px 12px; line-height: 1.45; resize: vertical; font-family: inherit; }
+.info-card .hint { margin-top: 10px; }
+.info-sum { font-size: 13px; color: var(--muted); margin-top: -2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* ───────── Stats: by centre ───────── */
+.bc-row { grid-template-columns: 96px 1fr 40px; }
+.bc-row .order-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
