@@ -236,6 +236,10 @@ window.BB_DOCS = (() => {
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+<h3>Capacitor <small>Android 앱</small></h3>
+<p>Copyright (c) 2017-present Drifty Co.<br>MIT License</p>
+<h3>Android Jetpack (AndroidX) <small>Android 앱</small></h3>
+<p>Copyright The Android Open Source Project<br>Apache License 2.0</p>
 <h3>sharp <small>아이콘 이미지 제작 도구, 앱에는 포함되지 않음</small></h3>
 <p>Copyright Lovell Fuller and contributors<br>Apache License 2.0</p>
 <p>앱 소스 코드: <a href="${REPO}" target="_blank" rel="noopener">${REPO.replace('https://', '')}</a></p>`,
@@ -469,6 +473,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+<h3>Capacitor <small>Android app</small></h3>
+<p>Copyright (c) 2017-present Drifty Co.<br>MIT License</p>
+<h3>Android Jetpack (AndroidX) <small>Android app</small></h3>
+<p>Copyright The Android Open Source Project<br>Apache License 2.0</p>
 <h3>sharp <small>icon build tool, not shipped in the app</small></h3>
 <p>Copyright Lovell Fuller and contributors<br>Apache License 2.0</p>
 <p>App source code: <a href="${REPO}" target="_blank" rel="noopener">${REPO.replace('https://', '')}</a></p>`,

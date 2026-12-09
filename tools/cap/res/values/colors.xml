@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bbNavy">#1F3449</color>
+    <color name="bbGold">#E2C27E</color>
+    <color name="bbBar">#F5F2EC</color>
+    <!-- used by the launcher-shortcut icons and launch_window_bg copied from the TWA project -->
+    <color name="backgroundColor">#1F3449</color>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_short_name_0">오늘 기록</string>
+    <string name="shortcut_name_0">오늘 점수 기록</string>
+    <string name="shortcut_short_name_1">정산</string>
+    <string name="shortcut_name_1">비용 정산</string>
+    <string name="shortcut_short_name_2">통계</string>
+    <string name="shortcut_name_2">통계 보기</string>
+</resources>

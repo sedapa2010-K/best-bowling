@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcuts: each opens MainActivity with a "tab" extra that BBNativePlugin hands to the web app. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="record" android:enabled="true" android:icon="@drawable/sc_record"
+        android:shortcutShortLabel="@string/shortcut_short_name_0" android:shortcutLongLabel="@string/shortcut_name_0">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.sedapa2010k.bestbowling"
+            android:targetClass="io.github.sedapa2010k.bestbowling.MainActivity">
+            <extra android:name="tab" android:value="record" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="cost" android:enabled="true" android:icon="@drawable/sc_cost"
+        android:shortcutShortLabel="@string/shortcut_short_name_1" android:shortcutLongLabel="@string/shortcut_name_1">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.sedapa2010k.bestbowling"
+            android:targetClass="io.github.sedapa2010k.bestbowling.MainActivity">
+            <extra android:name="tab" android:value="cost" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="stats" android:enabled="true" android:icon="@drawable/sc_stats"
+        android:shortcutShortLabel="@string/shortcut_short_name_2" android:shortcutLongLabel="@string/shortcut_name_2">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.sedapa2010k.bestbowling"
+            android:targetClass="io.github.sedapa2010k.bestbowling.MainActivity">
+            <extra android:name="tab" android:value="stats" />
+        </intent>
+    </shortcut>
+</shortcuts>

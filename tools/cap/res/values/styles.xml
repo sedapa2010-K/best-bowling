@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Written by tools/make-cap.mjs (replaces Capacitor's template). -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/bbNavy</item>
+        <item name="colorPrimaryDark">@color/bbNavy</item>
+        <item name="colorAccent">@color/bbGold</item>
+    </style>
+
+    <!-- After launch. The window shows navy until the page paints (the page's own #launch overlay continues it). -->
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/bbNavy</item>
+        <item name="android:statusBarColor">@color/bbBar</item>
+        <item name="android:navigationBarColor">@color/bbBar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!-- Launch: Android 12+ shows its own splash (navy + round launcher icon); older phones show the navy
+         window with the round icon and the app name (splash.png from tools/twa-splash.mjs). -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/bbNavy</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:windowBackground">@drawable/launch_window_bg</item>
+    </style>
+</resources>

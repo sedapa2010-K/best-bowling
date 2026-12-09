@@ -1005,3 +1005,10 @@ body.kp-open .toast { bottom: calc(340px + env(safe-area-inset-bottom)); }
 /* ───────── Stats: by centre ───────── */
 .bc-row { grid-template-columns: 96px 1fr 40px; }
 .bc-row .order-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* ───────── Moving to the Android WebView app: backup / import notes on the record tab ───────── */
+.move-card { border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.move-card p { line-height: 1.55; margin: 0 0 12px; }
+.move-card .small { font-size: 12.5px; margin: 14px 0 8px; }
+.move-card .btn.block + .btn.block { margin-top: 8px; }
+.move-card a.btn { text-decoration: none; font-size: 13px; }
+.move-card .btns { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }

@@ -3,6 +3,23 @@
   'use strict';
 
   const STORE_KEY = 'bestbowling:v1'; // kept from the app's first name (Best Bowling) so existing records load
+  // Android app since 1.0.10: a Capacitor WebView carrying these files (tools/make-cap.mjs), no longer a TWA of the
+  // live site. Capacitor's injected bridge gives window.Capacitor.nativePromise; native() calls the app's own
+  // BBNative plugin (tools/cap/java/BBNativePlugin.java). Its records live in the app, apart from the site's.
+  const NATIVE = !!(window.Capacitor && typeof window.Capacitor.nativePromise === 'function' && window.androidBridge);
+  const native = (method, args = {}) => window.Capacitor.nativePromise('BBNative', method, args);
+  const SITE_URL = 'https://sedapa2010-k.github.io/best-bowling/';
+  // Moving from the TWA to the WebView app: the TWA (launched with an android-app:// referrer) asks for a backup
+  // before the update; the new app, while empty, offers to import one. Each note is dismissed per device.
+  const MOVE_KEY = 'bestbowling:moveNoticeDone', WELCOME_KEY = 'bestbowling:welcomeDone';
+  const IN_TWA = (() => {
+    try {
+      if (document.referrer.startsWith('android-app://io.github.sedapa2010k.bestbowling')) sessionStorage.setItem('bb-twa', '1');
+      return sessionStorage.getItem('bb-twa') === '1';
+    } catch (e) { return false; }
+  })();
+  const flagSet = (k) => { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } };
+  const setFlag = (k) => { try { localStorage.setItem(k, '1'); } catch (e) { /* shows again next time */ } };
   // App name per language: plain part + gold part (the logo shows the second part in gold).
   const BRAND = { ko: ['볼링', '비서'], en: ['Bowling ', 'Secretary'] };
   const TEAMS = ['A', 'B', 'C', 'D'];
@@ -81,6 +98,9 @@
       importAsk: '백업 파일을 어떻게 불러올까요?\n\n합치기: 지금 기록은 그대로 두고, 백업에만 있는 회원과 날짜를 더해요. 같은 날짜는 더 최근에 고친 기록을 남겨요.\n\n덮어쓰기: 지금 데이터를 모두 지우고 백업으로 바꿔요.', importMerge: '합치기', importReplace: '덮어쓰기', merged: '합쳤어요 · 회원 {0}명 · 기록 {1}일 추가 · {2}일 갱신', mergedNone: '새로 더할 기록이 없어요',
       infoTitle: '경기 메모', infoCenter: '볼링장', infoLane: '레인', infoOil: '오일 패턴', infoNote: '메모', infoCenterPh: '예: 행복볼링장', infoLanePh: '예: 7-8', infoOilPh: '예: 하우스 42ft', infoNotePh: '레인 상태, 느낀 점…', infoHint: '볼링장을 적어 두면 통계 탭에서 볼링장별 평균을 볼 수 있어요.',
       bcTitle: '볼링장별 평균', recSeries: '3게임 시리즈 최고', recSeriesSub: '{0} · G{1}–{2}', rec600: '600 시리즈',
+      savedTo: '저장했어요 · 다운로드 › BowlingSecretary › {0}', saveFail: '저장하지 못했어요',
+      moveTitle: '앱이 새 버전으로 바뀌어요', moveText: '다음 업데이트부터 기록을 앱 안에 따로 저장해요. 업데이트 뒤 기록이 비어 보이면 백업 파일을 불러오면 돼요. 지금 백업을 저장해 두세요.', moveLater: '나중에',
+      welcomeTitle: '이전에 쓰던 기록이 있나요?', welcomeText: '이 앱은 기록을 앱 안에 따로 저장해요. 이전 앱에서 저장한 백업 파일을 불러오면 그대로 이어서 쓸 수 있어요.', welcomeNoBackup: '백업이 없으면: Chrome에서 아래 주소를 열고 설정 → 백업 저장을 누른 뒤, 그 파일을 여기서 불러오세요.', welcomeOpenWeb: '웹에서 열기', welcomeSkip: '처음 사용해요',
     },
     en: {
       tabRecord: 'Scores', tabMembers: 'Members', tabCost: 'Settle', tabStats: 'Stats', tabSettings: 'Settings',
@@ -144,6 +164,9 @@
       importAsk: 'How should this backup be loaded?\n\nMerge: keeps your records and adds members and dates only in the backup. On the same date the more recently edited record stays.\n\nReplace: deletes current data and uses the backup.', importMerge: 'Merge', importReplace: 'Replace', merged: 'Merged · {0} members · {1} days added · {2} updated', mergedNone: 'Nothing new to add',
       infoTitle: 'Session notes', infoCenter: 'Center', infoLane: 'Lanes', infoOil: 'Oil pattern', infoNote: 'Notes', infoCenterPh: 'e.g. Sunset Lanes', infoLanePh: 'e.g. 7-8', infoOilPh: 'e.g. House 42ft', infoNotePh: 'Lane conditions, thoughts…', infoHint: 'Note the center to see your averages by center on the stats tab.',
       bcTitle: 'By center', recSeries: 'Best 3-game series', recSeriesSub: '{0} · G{1}–{2}', rec600: '600 series',
+      savedTo: 'Saved · Download › BowlingSecretary › {0}', saveFail: 'Could not save the file',
+      moveTitle: 'The app is changing', moveText: 'From the next update the app keeps its records inside itself. If your records look empty after updating, import a backup file. Save a backup now.', moveLater: 'Later',
+      welcomeTitle: 'Records from before?', welcomeText: 'This app keeps its records inside itself. Import a backup file saved in the earlier app to carry on where you left off.', welcomeNoBackup: 'No backup? Open the address below in Chrome, tap Settings → Save backup, then import that file here.', welcomeOpenWeb: 'Open on the web', welcomeSkip: "I'm new here",
     },
   };
   const WD = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
@@ -861,9 +884,30 @@
       <datalist id="dl-oil">${opts(all.map((x) => x.info && x.info.oil))}</datalist>
       <p class="hint">${t('infoHint')}</p></div>`;
   }
+  // Notes for the move from the TWA to the WebView app (see IN_TWA / NATIVE): back up first, then import.
+  function moveCardHTML() {
+    const hasData = db.members.length || Object.keys(db.sessions).length;
+    let later = false;
+    try { later = sessionStorage.getItem('bb-move-later') === '1'; } catch (e) { /* show it */ }
+    if (NATIVE || !IN_TWA || !hasData || later || flagSet(MOVE_KEY)) return '';
+    return `<div class="card move-card"><div class="card-h"><h3>${ic('download')}${t('moveTitle')}</h3></div>
+      <p class="muted">${t('moveText')}</p>
+      <div class="btns"><button class="btn ghost" data-act="moveLater">${t('moveLater')}</button>
+        <button class="btn gold" data-act="moveBackup">${ic('download')}${t('saveBackup')}</button></div></div>`;
+  }
+  function welcomeCardHTML() {
+    if (!NATIVE || db.members.length || Object.keys(db.sessions).length || flagSet(WELCOME_KEY)) return '';
+    return `<div class="card move-card"><div class="card-h"><h3>${ic('upload')}${t('welcomeTitle')}</h3></div>
+      <p class="muted">${t('welcomeText')}</p>
+      <button class="btn gold block" data-act="import">${ic('upload')}${t('importData')}</button>
+      <p class="muted small">${t('welcomeNoBackup')}</p>
+      <a class="btn ghost block" href="${esc(SITE_URL)}" target="_blank" rel="noopener">${esc(SITE_URL.replace('https://', ''))}</a>
+      <button class="btn ghost block" data-act="welcomeSkip">${t('welcomeSkip')}</button></div>`;
+  }
+
   function renderRecord() {
     const s = sess();
-    let h = calendarHTML() + recentHTML();
+    let h = welcomeCardHTML() + moveCardHTML() + calendarHTML() + recentHTML();
     h += `<section id="sess">
       <div class="sess-h"><div><div class="eyebrow">${t('selectedDate')}</div><h2 class="display">${dateLong(s.date)}</h2></div>
         <div class="sess-btns">${s.date !== ymd(new Date()) ? `<button class="btn sm ghost today-btn" data-act="goToday">${t('today')}</button>` : ''}${isLocked(s)
@@ -1676,7 +1720,7 @@
   }
 
   /* ───────── Documents (guide, policies) ───────── */
-  const APP_VERSION = '1.0.9'; // the Play Store app version (keep in step with appVersionName in tools/make-twa.mjs)
+  const APP_VERSION = '1.0.10'; // the Play Store app version: tools/make-cap.mjs reads it as the app's versionName
   const docOf = (k) => (window.BB_DOCS[lang()] || window.BB_DOCS.ko)[k];
   function showDoc(k) {
     const d = docOf(k), m = $('#modal');
@@ -1947,15 +1991,43 @@
     }];
   }
   const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  function downloadBlob(blob, name) {
+  const blobBase64 = (blob) => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] || '');
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+  // Saves a file and toasts `done`. In the Android app (a Capacitor WebView, see NATIVE) a WebView can't download
+  // with <a download>, so the file goes to Download/BowlingSecretary through the BBNative plugin; Android 9 and
+  // older (no Downloads access without a permission) get the share sheet instead.
+  async function downloadBlob(blob, name, done) {
+    if (NATIVE) {
+      const args = { data: await blobBase64(blob), name, mime: blob.type || 'application/octet-stream' };
+      try {
+        const r = await native('saveFile', args);
+        toast(t('savedTo', (r && r.name) || name));
+      } catch (e) {
+        if (e && e.code === 'OLD_ANDROID') {
+          try { await native('shareFile', { ...args, title: name }); } catch (_) { toast(t('saveFail')); }
+        } else toast(t('saveFail'));
+      }
+      return;
+    }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
+    if (done) toast(done);
   }
   async function exportImage(canvas, name, mode) {
     const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+    if (NATIVE) {
+      if (mode !== 'share') { await downloadBlob(blob, name); return; }
+      try { await native('shareFile', { data: await blobBase64(blob), name, mime: 'image/png', title: brandName() }); }
+      catch (e) { toast(t('saveFail')); }
+      return;
+    }
     const file = new File([blob], name, { type: 'image/png' });
     if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], title: brandName() }); }
@@ -1963,8 +2035,7 @@
       return;
     }
     if (isIOS()) { showPreview(URL.createObjectURL(blob)); return; }
-    downloadBlob(blob, name);
-    toast(mode === 'share' ? t('shareFallback') : t('savedImg'));
+    downloadBlob(blob, name, mode === 'share' ? t('shareFallback') : t('savedImg'));
   }
   async function withBusy(fn) {
     if (ui.busy) return;
@@ -2502,16 +2573,15 @@
     if (!sheets) { toast(ui.statPeriod === 'all' || !ui.statPeriod ? t('noStats') : t('noStatsPeriod')); return; }
     if (!(await ask(t('confirmXlsx', periodRange()), t('save')))) return;
     const blob = new Blob([window.BBXlsx(sheets)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-    downloadBlob(blob, `BowlingSecretary_${ymd(new Date())}.xlsx`);
-    toast(t('xlsxSaved'));
+    await downloadBlob(blob, `BowlingSecretary_${ymd(new Date())}.xlsx`, t('xlsxSaved'));
   }
 
   /* ───────── Backup ───────── */
   const backupText = () => JSON.stringify({ app: 'best-bowling', version: 1, exportedAt: new Date().toISOString(), data: db }, null, 2);
   const backupName = () => `best-bowling-backup-${ymd(new Date())}`;
   function exportData() {
-    downloadBlob(new Blob([backupText()], { type: 'application/json' }), `${backupName()}.json`);
-    toast(t('exported'));
+    setFlag(MOVE_KEY);
+    return downloadBlob(new Blob([backupText()], { type: 'application/json' }), `${backupName()}.json`, t('exported'));
   }
   const IMPORT_MAX = 5 * 1024 * 1024;
   async function importData(file) {
@@ -2689,6 +2759,9 @@
     practice() { const s = sess(); s.firstPractice = !s.firstPractice; commit(s); render(); },
     statPeriod(el) { ui.statPeriod = el.dataset.v; render(); },
     exportXlsx() { exportXlsx(); },
+    async moveBackup() { await exportData(); render(); },
+    moveLater() { try { sessionStorage.setItem('bb-move-later', '1'); } catch (e) { /* stays */ } render(); }, // asks again next launch
+    welcomeSkip() { setFlag(WELCOME_KEY); render(); },
     doc(el) { showDoc(el.dataset.k); },
     statPick(el) { ui.statId = el.dataset.id; render(); },
     kpTurn(el) { // keypad order: one bowler's whole game, or take turns each frame; a view setting, allowed on locked records
@@ -3007,13 +3080,23 @@
     if (ui.tab !== 'record') { ui.tab = 'record'; render(); window.scrollTo(0, 0); return true; }
     return false;
   }
-  window.addEventListener('popstate', () => {
-    if (backStep()) { history.pushState({ bb: 1 }, ''); return; }
-    if (Date.now() - lastBack < 2000) { history.back(); return; } // second press: leave
-    lastBack = Date.now();
-    toast(t('backExit'));
-    history.pushState({ bb: 1 }, '');
-  });
+  // In the Android app the BBNative plugin sends every back press here as a "back" event instead (no history).
+  if (NATIVE) {
+    window.Capacitor.addListener('BBNative', 'back', () => {
+      if (backStep()) return;
+      if (Date.now() - lastBack < 2000) { native('exitApp'); return; }
+      lastBack = Date.now();
+      toast(t('backExit'));
+    });
+  } else {
+    window.addEventListener('popstate', () => {
+      if (backStep()) { history.pushState({ bb: 1 }, ''); return; }
+      if (Date.now() - lastBack < 2000) { history.back(); return; } // second press: leave
+      lastBack = Date.now();
+      toast(t('backExit'));
+      history.pushState({ bb: 1 }, '');
+    });
+  }
 
   /* ───────── Boot ───────── */
   if (window.top !== window.self) { document.documentElement.innerHTML = ''; return; }
@@ -3023,7 +3106,14 @@
   if (location.search) history.replaceState(history.state, '', location.pathname + location.hash);
   applyTheme();
   render();
-  if (!history.state || !history.state.bb) history.pushState({ bb: 1 }, '');
+  const openTab = (tab) => {
+    if (!['record', 'cost', 'stats'].includes(tab)) return;
+    ui.tab = tab; ui.kp = null; ui.editId = null; render(); window.scrollTo(0, 0);
+  };
+  if (NATIVE) { // launcher shortcuts: at launch, and while the app is already open
+    native('launchTab').then((r) => openTab(r && r.tab)).catch(() => {});
+    window.Capacitor.addListener('BBNative', 'tab', (r) => openTab(r && r.tab));
+  } else if (!history.state || !history.state.bb) history.pushState({ bb: 1 }, '');
   const launch = $('#launch');
   if (launch) {
     const closeLaunch = () => { launch.classList.add('hide'); setTimeout(() => launch.remove(), 400); };
@@ -3031,7 +3121,8 @@
     launch.addEventListener('click', closeLaunch);
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+  // (not in the Android app: its files ship inside it, and a worker would only keep stale copies)
+  if (!NATIVE && 'serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
     // No reload when an updated worker takes over: it fetches network-first with revalidation, so this launch
     // already runs the latest files, and a reload would flash the page.
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })

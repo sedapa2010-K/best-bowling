@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">볼링비서</string>
+    <string name="title_activity_main">볼링비서</string>
+    <string name="package_name">io.github.sedapa2010k.bestbowling</string>
+    <string name="custom_url_scheme">io.github.sedapa2010k.bestbowling</string>
+    <string name="shortcut_short_name_0">Scores</string>
+    <string name="shortcut_name_0">Record scores</string>
+    <string name="shortcut_short_name_1">Settle</string>
+    <string name="shortcut_name_1">Settle costs</string>
+    <string name="shortcut_short_name_2">Stats</string>
+    <string name="shortcut_name_2">View stats</string>
+</resources>
