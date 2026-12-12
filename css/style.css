@@ -1012,3 +1012,35 @@ body.kp-open .toast { bottom: calc(340px + env(safe-area-inset-bottom)); }
 .move-card .btn.block + .btn.block { margin-top: 8px; }
 .move-card a.btn { text-decoration: none; font-size: 13px; }
 .move-card .btns { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+
+/* ───────── Side bets (settle tab) ───────── */
+.bitem .xitem-top .seg { flex: 1 1 auto; min-width: 0; }
+.bitem .seg.bseg button { height: 34px; font-size: 13px; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bitem > .seg.bseg { margin-top: 10px; }
+.bitem .bet-amt { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.bitem .bet-amt .field-l { margin: 0; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bitem .bet-amt .fee.xamt { flex: 0 1 150px; min-width: 110px; }
+.bitem .bet-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.bitem .bet-row .seg { flex: 1 1 auto; min-width: 0; }
+.bitem .bet-row .pill { flex: 0 0 auto; height: 42px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
+.bitem .bet-res { margin-top: 10px; }
+.bitem .bet-res .hint { margin: 0; font-size: 12.5px; }
+.bet-units { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.bet-unit { display: flex; gap: 8px; align-items: baseline; }
+.bet-unit em { font-style: normal; font-weight: 700; color: var(--gold); min-width: 34px; }
+.bet-unit small { color: var(--muted); font-size: 11.5px; }
+.bet-net { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.bet-net span { font-size: 12.5px; padding: 4px 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.bet-net span b { color: var(--text); }
+.bet-net span small { font-size: 11.5px; font-weight: 700; }
+.bet-net span small.minus { color: var(--danger); }
+.bet-net span small.plus { color: var(--gold); }
+.bitem .bet-what { margin-top: 10px; }
+.bitem .bet-fees-hint { margin: 8px 0 0; font-size: 12.5px; }
+.bitem .seg.bseg button[data-k="to"] { padding: 0 3px; letter-spacing: -0.3px; }
+.bitem .bet-res .bet-to-hint { margin: 8px 0 0; font-size: 12.5px; color: var(--text); opacity: .8; }
+.bitem .bet-to-hint:empty { display: none; }
+#costTotals .hero-total, #costTotals > .eyebrow { text-align: right; }
+.bitem .bet-fees { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.bitem .bet-fees .bet-fees-hint { margin: 0; flex: 1 1 auto; min-width: 0; }
+.bitem .bet-fees .pill { flex: 0 0 auto; height: 38px; padding: 0 10px; font-size: 13px; white-space: nowrap; }

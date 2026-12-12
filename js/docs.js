@@ -148,6 +148,7 @@ window.BB_DOCS = (() => {
   <li>사람마다 체크(포함 여부), 게임 수(−/+), <b>신발 포함</b>을 정하면 개인별 금액과 총액이 계산돼요.</li>
   <li>팀전 기록이 있는 날은 <b>개인별 / 팀별</b> 버튼으로 팀별 합계를 볼 수 있어요.</li>
   <li><b>기타 금액</b>: <b>항목 추가</b>로 음료·간식 같은 추가 비용을 넣고, <b>나눠서 부담</b>(이름을 눌러 고른 사람끼리 똑같이)이나 <b>한 사람 부담</b>을 고르면 개인별 금액에 더해져요. 나누어 떨어지지 않으면 몇 사람이 1원씩 더 내서 합계가 정확히 맞아요.</li>
+  <li><b>내기 정산</b>: <b>내기 추가</b>로 <b>꼴찌 부담</b>이나 <b>진 팀 부담</b>(팀전)을 정하고, <b>게임마다</b> 또는 <b>총점으로</b>, 핸디 포함 여부를 고르면 그날 점수로 자동 계산돼요. <b>이긴 쪽 게임비</b>를 고르면 진 쪽이 이긴 사람들의 게임비를 나눠서 대신 내고(<b>신발 포함</b>을 켜면 신발 대여비도, 기타 금액은 각자), <b>금액 정하기</b>를 고르면 지는 사람 1인당 금액을 정해요. 걷은 돈은 <b>내기 금액 빼고 나누기</b>(진 사람 포함 전원이 똑같이 나눠 덜 냄)나 <b>내기 금액 이긴 쪽 내주기</b>(이긴 사람들만 나눠 덜 냄) 중에 골라요. 어느 쪽이든 그날 총액은 그대로이고, 이긴 사람이 낼 돈보다 많이 깎이면 금액 대신 "받기"로 표시돼요. 연습 게임과 모두 같은 점수인 경우는 빠지고, 동점 꼴찌는 모두 내요.</li>
   <li><b>이미지 저장 / 공유하기</b>로 정산표를 보낼 수 있어요. 기타 금액이 있으면 개인별·팀별 표에 <b>기타</b> 칸이 생기고, 기타 금액 표도 함께 들어가요.</li>
 </ul>
 
@@ -385,6 +386,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <li>For each person set the check (included), games (−/+) and <b>Shoes</b> to get each amount and the total.</li>
   <li>On days with a team match, switch between <b>Per person / Per team</b>.</li>
   <li><b>Extra costs</b>: tap <b>Add item</b> for drinks, snacks and so on, then choose <b>Split</b> (evenly among the people you tap) or <b>One person</b>; each share is added to that person's amount. Uneven splits put the extra cent or won on a few people so the total adds up exactly.</li>
+  <li><b>Side bets</b>: tap <b>Add bet</b>, pick <b>Last place pays</b> or <b>Losing team pays</b> (team records), <b>Each game</b> or <b>Day total</b>, with or without handicap; it is settled from the day's scores. <b>Winners' game fees</b> has the losers split the winners' game fees (their shoe rental too with <b>Shoes</b> on; extras stay with each person); <b>Set amount</b> sets what each loser pays. The money is shared back so <b>Everyone pays less</b> (losers included) or only the <b>Winners pay less</b>; either way the day's total stays the same, and anyone credited more than they owe shows "Gets … back". Practice games and all-way ties are left out; everyone tied for last pays.</li>
   <li>Use <b>Save image / Share</b> to send the settlement. With extra costs, the per-person and per-team tables get an <b>Extra</b> column, and an extra-costs table is included.</li>
 </ul>
 

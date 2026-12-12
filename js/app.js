@@ -41,6 +41,15 @@
       allPlayers: '전체', extraCosts: '기타 금액', extraAdd: '항목 추가', extraEmpty: '음료, 간식 같은 추가 비용을 넣을 수 있어요.', extraLabelPh: '음료, 간식 등',
       extraSplit: '나눠서 부담', extraOne: '한 사람 부담', extraSplitHint: '{0}명이 1인당 {1}씩 나눠 내요', extraOneHint: '{0} 님이 {1} 모두 부담해요',
       extraPickOne: '부담할 사람을 선택하세요', extraNoOne: '정산에 포함된 사람이 없어요', extraNeedOne: '최소 한 명은 선택해야 해요', extraShort: '기타',
+      betTitle: '내기 정산', betAdd: '내기 추가', betEmpty: '꼴찌 부담 같은 내기를 정하면 그날 점수로 자동 정산해요.', betEmptyTeam: '진 팀 부담, 꼴찌 부담 같은 내기를 정하면 그날 점수로 자동 정산해요.',
+      betFees: '이긴 쪽 게임비', betFixed: '금액 정하기', betFeesHint: '이긴 쪽 게임비를 진 쪽이 나눠서 대신 내요. 신발 대여비와 기타 금액은 각자 내요.', betFeesHintShoes: '이긴 쪽 게임비와 신발 대여비를 진 쪽이 나눠서 대신 내요. 기타 금액은 각자 내요.', getBack: '{0} 받기',
+      betWhoOne: '{0} 님이', betWhoMany: '{0} 님이 각각', betWhoTeam: '{0} {1}명이 각각', betHintEx: '{0} 예시: ', betAbout: '약 {0}',
+      betHintPool: '{0} {1} 더 내고, {2}명 모두 {3}씩 덜 내요', betHintOthers: '{0} {1} 더 내고, 이긴 {2}명이 {3}씩 덜 내요',
+      betHintPoolGen: '지는 사람이 1인당 {0} 더 내고, 그 돈만큼 진 사람 포함 모두가 나눠서 덜 내요', betHintOthersGen: '지는 사람이 1인당 {0} 더 내고, 그 돈만큼 이긴 사람들만 나눠서 덜 내요',
+      betHintNoAmt: '지는 사람 1인당 금액을 넣어 주세요',
+      betLow: '꼴찌 부담', betTeam: '진 팀 부담', betPerGame: '게임마다', betDay: '총점으로', betDayShort: '총점', betAmount: '지는 사람 1인당', betHdcp: '핸디 포함', betScratch: '핸디 제외',
+      betToPool: '내기 금액 빼고 나누기', betToOthers: '내기 금액 이긴 쪽 내주기', betNoRecord: '이 날짜에 점수 기록이 있어야 계산돼요', betNoTeam: '팀전 기록에서만 쓸 수 있어요',
+      betNone: '아직 결과가 없어요. 점수를 입력하면 바로 계산돼요', betPool: '내기로 오간 돈', betShort: '내기', betRule: '내기', betLoser: '진 쪽',
       extraItem: '항목', extraWhoCol: '부담', extraSplitN: '{0}명 나눠서', pracIncl: '연습 {0}회 포함', modeMixed: '혼합 입력', currency: '금액 단위', curKRW: '원화', curUSD: '달러', curEUR: '유로', curJPY: '엔화', entryHint: '입력한 점수에 따라 아래 경기 결과가 바로 바뀌어요', teamShort: '{0}팀', editTeamName: '팀 이름 수정', editRecord: '수정', lockedHint: '지난 기록이에요. 수정 버튼을 눌러야 바꿀 수 있어요',
       lockedTap: '위의 수정 버튼을 눌러 주세요', periodAll: '전체', periodMonth: '이번 달', period3m: '3개월', periodYear: '올해',
       noStatsPeriod: '이 기간에는 경기 기록이 없어요', appInfo: '앱 정보', appInfoSub: '볼링 상식 · 사용설명서 · 정책 · 라이선스', byPerson: '개인별', byTeam: '팀별', teamSettle: '팀별 정산', noTeam: '팀 없음', practice: '연습', firstPractice: '첫 경기는 연습',
@@ -107,6 +116,15 @@
       allPlayers: 'All', extraCosts: 'Extra costs', extraAdd: 'Add item', extraEmpty: 'Add extras such as drinks or snacks.', extraLabelPh: 'Drinks, snacks…',
       extraSplit: 'Split', extraOne: 'One person', extraSplitHint: '{0} people pay {1} each', extraOneHint: '{0} pays the full {1}',
       extraPickOne: 'Choose who pays', extraNoOne: 'No one is included in the settlement', extraNeedOne: 'Pick at least one person', extraShort: 'Extra',
+      betTitle: 'Side bets', betAdd: 'Add bet', betEmpty: 'Set a bet such as "last place pays" and it is settled from the day\'s scores.', betEmptyTeam: 'Set a bet such as "losing team pays" and it is settled from the day\'s scores.',
+      betFees: "Winners' game fees", betFixed: 'Set amount', betFeesHint: "The losers split the winners' game fees. Shoe rental and extras stay with each person.", betFeesHintShoes: "The losers split the winners' game fees and shoe rental. Extras stay with each person.", getBack: 'Gets {0} back',
+      betWhoOne: '{0} pays', betWhoMany: '{0} each pay', betWhoTeam: '{0} ({1}) each pay', betHintEx: 'e.g. {0}: ', betAbout: 'about {0}',
+      betHintPool: '{0} {1} more; all {2} pay {3} less each', betHintOthers: '{0} {1} more; the {2} winners pay {3} less each',
+      betHintPoolGen: 'Each loser pays {0} more, and everyone, losers included, shares it as a discount', betHintOthersGen: 'Each loser pays {0} more, and only the winners share it as a discount',
+      betHintNoAmt: 'Enter what each loser pays',
+      betLow: 'Last place', betTeam: 'Losing team', betPerGame: 'Each game', betDay: 'Day total', betDayShort: 'Total', betAmount: 'Each loser pays', betHdcp: 'With hdcp', betScratch: 'scratch',
+      betToPool: 'Everyone pays less', betToOthers: 'Winners pay less', betNoRecord: 'Needs scores recorded on this date', betNoTeam: 'Only for team records',
+      betNone: 'No result yet. It updates as scores are entered', betPool: 'Moved by bets', betShort: 'Bet', betRule: 'Bet', betLoser: 'Lost',
       extraItem: 'Item', extraWhoCol: 'Paid by', extraSplitN: 'Split by {0}', pracIncl: 'incl. {0} practice', modeMixed: 'Mixed input', currency: 'Currency', curKRW: 'KRW ₩', curUSD: 'USD $', curEUR: 'EUR €', curJPY: 'JPY ¥', entryHint: 'Results below update as you enter scores', teamShort: '{0}', editTeamName: 'Rename team', editRecord: 'Edit', lockedHint: 'This is a past record — tap Edit to change it',
       lockedTap: 'Tap Edit above to change it', periodAll: 'All', periodMonth: 'This month', period3m: '3 months', periodYear: 'This year',
       noStatsPeriod: 'No games in this period', appInfo: 'About', appInfoSub: 'Bowling basics · guide · policies · licenses', byPerson: 'Per person', byTeam: 'Per team', teamSettle: 'Per team', noTeam: 'No team', practice: 'Practice', firstPractice: '1st game is practice',
@@ -226,6 +244,9 @@
       extras: (Array.isArray(x.extras) ? x.extras : []).slice(0, 30).filter((e) => isObj(e) && ID_RE.test(e.id))
         .map((e) => ({ id: e.id, label: str(e.label, 20), amount: capMoney(e.amount, 'extra'), mode: e.mode === 'one' ? 'one' : 'split',
           who: (Array.isArray(e.who) ? e.who : []).filter((id) => typeof id === 'string' && ID_RE.test(id)).slice(0, 60) })),
+      ...(Array.isArray(x.bets) && x.bets.length ? { bets: x.bets.slice(0, 10).filter((b) => isObj(b) && ID_RE.test(b.id))
+        .map((b) => ({ id: b.id, kind: b.kind === 'team' ? 'team' : 'low', basis: b.basis === 'day' ? 'day' : 'game', amount: capMoney(b.amount, 'fee'),
+          hdcp: b.hdcp !== false, to: b.to === 'others' ? 'others' : 'pool', ...(b.what === 'fees' ? { what: 'fees' } : {}), ...(b.shoes === true ? { shoes: true } : {}) })) } : {}),
     };
   }
   function normalize(d) {
@@ -325,6 +346,7 @@
     calendar: '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
     down: '<path d="M6 9l6 6 6-6"/>',
     up: '<path d="M18 15l-6-6-6 6"/>',
+    dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="16" cy="16" r="1.2"/>',
     shuffle: '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
     mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
   };
@@ -1164,7 +1186,81 @@
     if (!r.on) return 0;
     return (c.extras || []).reduce((sum, x) => sum + splitShare(x.amount, extraPayers(x, c), r.id), 0);
   }
-  const rowAmount = (r, c) => (r.on ? Math.round((baseAmount(r, c) + extraShare(r, c)) * 100) / 100 : 0);
+  // Side bets, settled from that day's scores: the lowest bowler ('low') or the lowest team ('team') loses, per game
+  // or on the day's total, with or without handicap. Each loser pays the amount, and it is split back among everyone
+  // ('pool': all players pay less) or among the winners only ('others'), so the day's total never changes. Practice games, ties for last by everyone, and games
+  // still being entered frame by frame are left out. Only people included in the sheet and on the record take part.
+  function betResult(b, c) {
+    const s = db.sessions[c.date];
+    if (!hasRecord(s)) return { err: 'betNoRecord' };
+    if (b.kind === 'team' && !s.teamMode) return { err: 'betNoTeam' };
+    const onIds = new Set(c.rows.filter((r) => r.on).map((r) => r.id));
+    const ppl = playersByName(s).filter((p) => onIds.has(p.id));
+    const sc = (g, p) => {
+      const e = g.entries[p.id], v = entryScore(g, p.id);
+      if (v === null) return null;
+      if (g.mode === 'frame' && e && e.rolls.length && finalScore(e) === null && !frameState(e.rolls).done) return undefined; // in progress
+      return v + (b.hdcp ? toInt(p.hdcp) : 0);
+    };
+    const games = usedGames(s).map((g, gi) => ({ g, gi })).filter((x) => !isPractice(s, x.gi));
+    const units = [];
+    const decide = (label, vals, gi = -1) => { // vals: [{key, v, ids}] → the lowest side(s) lose, unless everyone ties
+      vals = vals.filter((x) => x.v !== null);
+      if (vals.length < 2) return;
+      const min = Math.min(...vals.map((x) => x.v)), lose = vals.filter((x) => x.v === min);
+      if (lose.length === vals.length) return;
+      const losers = lose.flatMap((x) => x.ids).filter((id) => onIds.has(id));
+      if (losers.length) units.push({ label, lose, losers, gi });
+    };
+    const teamVals = (score) => Array.from({ length: s.teamCount }, (_, ti) => {
+      const ps = s.players.filter((p) => p.team === ti);
+      let v = null;
+      ps.forEach((p) => { const x = score(p); if (x !== null) v = (v || 0) + x; });
+      return { key: ti, v, ids: ps.map((p) => p.id) };
+    });
+    if (b.basis === 'game') {
+      games.forEach(({ g, gi }) => {
+        if (ppl.some((p) => sc(g, p) === undefined)) return;
+        const label = `${gi + 1}G`;
+        if (b.kind === 'team') decide(label, teamVals((p) => sc(g, p) ?? null), gi);
+        else decide(label, ppl.map((p) => ({ key: p.id, v: sc(g, p), ids: [p.id] })), gi);
+      });
+    } else {
+      const total = (p) => { let v = null; games.forEach(({ g }) => { const x = sc(g, p); if (x !== null && x !== undefined) v = (v || 0) + x; }); return v; };
+      if (b.kind === 'team') decide(t('betDayShort'), teamVals(total));
+      else decide(t('betDayShort'), ppl.map((p) => ({ key: p.id, v: total(p), ids: [p.id] })));
+    }
+    const pay = {};
+    const add = (id, v) => { pay[id] = Math.round(((pay[id] || 0) + v) * 100) / 100; };
+    let pool = 0;
+    units.forEach((u) => {
+      const winners = ppl.map((p) => p.id).filter((id) => !u.losers.includes(id));
+      if (b.what === 'fees') {
+        // The losers cover the winners' game fees (that game's fee for each winner who bowled it, or every game
+        // on the sheet for the day's total), split evenly among the losers. Shoes and extras stay with each person.
+        // With shoes, a winner's shoe rental moves too: all of it on the day's total, or spread over the games they
+        // bowled for each game (rounded to the won/cent, so a few won may stay with them).
+        const row = (id) => c.rows.find((r) => r.id === id) || {};
+        const shoe = (id) => (b.shoes && row(id).shoes ? c.shoeFee : 0);
+        const bowled = (id) => games.filter(({ g }) => entryScore(g, id) !== null).length || 1;
+        const unit = hasCents() ? 0.01 : 1, rnd = (v) => Math.round(Math.round(v / unit) * unit * 100) / 100;
+        const fee = (id) => (u.gi >= 0 ? (entryScore(s.games[u.gi], id) !== null ? c.gameFee + rnd(shoe(id) / bowled(id)) : 0) : (row(id).games || 0) * c.gameFee + shoe(id));
+        u.sum = Math.round(winners.reduce((a, id) => a + fee(id), 0) * 100) / 100;
+        winners.forEach((id) => add(id, -fee(id)));
+        u.losers.forEach((id) => add(id, splitShare(u.sum, u.losers, id)));
+      } else {
+        u.sum = (b.amount || 0) * u.losers.length;
+        const back = b.to === 'others' ? winners : ppl.map((p) => p.id);
+        u.losers.forEach((id) => add(id, b.amount || 0));
+        back.forEach((id) => add(id, -splitShare(u.sum, back, id)));
+      }
+      pool += u.sum;
+    });
+    return { units, pay, pool: Math.round(pool * 100) / 100, teams: b.kind === 'team' };
+  }
+  const betShare = (r, c) => (r.on ? Math.round((c.bets || []).reduce((a, b) => a + (betResult(b, c).pay?.[r.id] || 0), 0) * 100) / 100 : 0);
+  const betsPool = (c) => (c.bets || []).reduce((a, b) => a + (betResult(b, c).pool || 0), 0);
+  const rowAmount = (r, c) => (r.on ? Math.round((baseAmount(r, c) + extraShare(r, c) + betShare(r, c)) * 100) / 100 : 0);
   const extrasTotal = (c) => (c.extras || []).reduce((a, x) => a + (extraPayers(x, c).length ? x.amount || 0 : 0), 0);
   const rowName = (r) => (memberById(r.id) ? memberById(r.id).name : r.name);
   function costTotals(c) {
@@ -1193,7 +1289,7 @@
           <span class="amt">${fmtMoney(g.total)}</span></div>
         <div class="tcost-meta">${t('nPeople', g.rows.length)} · ${g.games}${t('gUnit')}</div>
         ${g.rows.length ? `<div class="tcost-list">${g.rows.map((r) => `<div class="tcost-row ${r.paid ? 'is-paid' : ''}"><span class="pname">${r.paid ? ic('check') : ''}${esc(rowName(r))}</span>
-          <small>${r.games}G${r.shoes ? ' · ' + t('shoes') : ''}</small><b>${fmtMoney(rowAmount(r, c))}</b></div>`).join('')}</div>`
+          <small>${r.games}G${r.shoes ? ' · ' + t('shoes') : ''}</small><b>${fmtDue(rowAmount(r, c))}</b></div>`).join('')}</div>`
           : `<div class="tsec-empty">${t('teamEmpty')}</div>`}
       </div>`).join('')}</div>`;
   }
@@ -1226,12 +1322,71 @@
       ${items || `<p class="hint">${t('extraEmpty')}</p>`}
     </div>`;
   }
+  // Small note under a name on the settle list: "기타 +2,000원 · 내기 +3,000원"
+  const shareNote = (r, c) => [extraShare(r, c) ? `${t('extraShort')} +${fmtMoney(extraShare(r, c))}` : '', betShare(r, c) ? `${t('betShort')} ${fmtSigned(betShare(r, c))}` : ''].filter(Boolean).join(' · ');
+  // A share below zero (a winner credited more than they owe) is money handed back: "1,000원 받기"
+  const fmtDue = (v) => (v < 0 ? t('getBack', fmtMoney(-v)) : fmtMoney(v));
+  const fmtSigned = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmtMoney(Math.abs(v));
+  // Results of one bet: who lost each game (or the day) and each person's net amount.
+  function betResultHTML(b, c) {
+    const res = betResult(b, c);
+    if (res.err) return `<p class="hint">${t(res.err)}</p>`;
+    if (!res.units.length) return `<p class="hint">${t('betNone')}</p>${b.what === 'fees' ? '' : `<p class="hint bet-to-hint">${esc(betToHint(b, c))}</p>`}`;
+    const s = db.sessions[c.date];
+    const who = (u) => u.lose.map((x) => `${esc(res.teams ? teamLabel(s, x.key) : rowName(c.rows.find((r) => r.id === x.key) || { id: x.key, name: '?' }))} <small>${x.v}</small>`).join(', ');
+    // Everyone in the bet: what they pay in all, with this bet's change beside it — "김철수 0원 (−10,500원)"
+    const net = rowsByName(c.rows).filter((r) => r.on && db.sessions[c.date].players.some((p) => p.id === r.id));
+    const hint = b.what === 'fees' ? '' : betToHint(b, c);
+    return `<div class="bet-units">${res.units.map((u) => `<div class="bet-unit"><em>${esc(u.label)}</em><span>${who(u)}</span></div>`).join('')}</div>
+      ${hint ? `<p class="hint bet-to-hint">${esc(hint)}</p>` : ''}
+      ${net.length ? `<div class="bet-net">${net.map((r) => { const d = res.pay[r.id] || 0; return `<span>${esc(rowName(r))} <b>${fmtDue(rowAmount(r, c))}</b>${d ? ` <small class="${d > 0 ? 'minus' : 'plus'}">(${fmtSigned(d)})</small>` : ''}</span>`; }).join('')}</div>` : ''}`;
+  }
+  // One line under the pot buttons saying, with real names and amounts, where a fixed bet's money goes:
+  // "1G 예시: 최지은 님이 2,000원 더 내고, 4명 모두 500원씩 덜 내요".
+  function betToHint(b, c) {
+    if (!b.amount) return t('betHintNoAmt');
+    const res = betResult(b, c), others = b.to === 'others';
+    const u = res.units && res.units[0];
+    if (!u) return t(others ? 'betHintOthersGen' : 'betHintPoolGen', fmtMoney(b.amount));
+    const s = db.sessions[c.date], name = (id) => rowName(c.rows.find((r) => r.id === id) || { id, name: '?' });
+    const who = res.teams ? t('betWhoTeam', u.lose.map((x) => teamLabel(s, x.key)).join('·'), u.losers.length)
+      : u.losers.length === 1 ? t('betWhoOne', name(u.losers[0])) : t('betWhoMany', u.losers.map(name).join('·'));
+    const n = res.units.length > 1 ? t('betHintEx', u.label) : '';
+    const ppl = playersByName(s).filter((p) => c.rows.some((r) => r.on && r.id === p.id)).length;
+    const back = others ? ppl - u.losers.length : ppl;
+    if (back < 1) return '';
+    const per = b.amount * u.losers.length / back, unit = hasCents() ? 0.01 : 1;
+    const perTxt = Math.abs(per / unit - Math.round(per / unit)) < 1e-9 ? fmtMoney(per) : t('betAbout', fmtMoney(Math.round(per / unit) * unit));
+    return n + t(others ? 'betHintOthers' : 'betHintPool', who, fmtMoney(b.amount), back, perTxt);
+  }
+  function betsCardHTML(c) {
+    const s = db.sessions[c.date], teams = hasRecord(s) && s.teamMode;
+    const seg = (b, key, opts) => `<div class="seg bseg">${opts.map(([v, label]) => `<button class="${b[key] === v ? 'on' : ''}" data-act="betSet" data-id="${esc(b.id)}" data-k="${key}" data-v="${v}">${label}</button>`).join('')}</div>`;
+    const items = (c.bets || []).map((b) => `<div class="xitem bitem">
+        <div class="xitem-top">
+          ${seg(b, 'kind', [['low', t('betLow')], ['team', t('betTeam')]])}
+          <button class="x-btn" data-act="betDel" data-id="${esc(b.id)}" aria-label="${t('delete')}">${ic('x')}</button>
+        </div>
+        <div class="bet-row">${seg(b, 'basis', [['game', t('betPerGame')], ['day', t('betDay')]])}
+          <button class="pill ${b.hdcp ? 'on' : ''}" data-act="betHdcp" data-id="${esc(b.id)}" aria-pressed="${b.hdcp}">${b.hdcp ? ic('check') : ''}${t('betHdcp')}</button></div>
+        <div class="bet-what">${seg({ id: b.id, what: b.what || 'fixed' }, 'what', [['fees', t('betFees')], ['fixed', t('betFixed')]])}</div>
+        ${b.what === 'fees' ? `<div class="bet-fees"><p class="hint bet-fees-hint">${t(b.shoes ? 'betFeesHintShoes' : 'betFeesHint')}</p>
+          <button class="pill ${b.shoes ? 'on' : ''}" data-act="betShoes" data-id="${esc(b.id)}" aria-pressed="${!!b.shoes}">${b.shoes ? ic('check') : ic('shoe')}${t('shoesIncl')}</button></div>` : `<div class="bet-amt"><span class="field-l">${t('betAmount')}</span><div class="fee xamt">${moneyInput('amount', b.amount, 'betAmt', b.id)}</div></div>
+        ${seg(b, 'to', [['pool', t('betToPool')], ['others', t('betToOthers')]])}`}
+        <div class="bet-res" id="br-${esc(b.id)}">${betResultHTML(b, c)}</div>
+      </div>`).join('');
+    return `<div class="card bets-card">
+      <div class="card-h"><h3>${ic('dice')}${t('betTitle')}</h3><button class="btn sm ghost" data-act="betAdd">${ic('plus')}${t('betAdd')}</button></div>
+      ${items || `<p class="hint">${t(teams ? 'betEmptyTeam' : 'betEmpty')}</p>`}
+    </div>`;
+  }
   function costTotalsHTML(c) {
     const x = costTotals(c);
     return `<div class="eyebrow">${t('grandTotal')}</div>
       <div class="hero-total">${fmtMoney(x.total)}</div>
       <div class="hero-grid"><div><small>${t('people')}</small><b>${x.people}</b></div><div><small>${t('totalGames')}</small><b>${x.games}</b></div>
         ${extrasTotal(c) ? `<div class="hero-wide"><small>${t('extraCosts')}</small><b>${fmtMoney(extrasTotal(c))}</b></div>` : ''}
+        ${betsPool(c) ? `<div class="hero-wide"><small>${t('betPool')}</small><b>${fmtMoney(betsPool(c))}</b></div>` : ''}
         ${x.people ? `<div class="hero-wide paid-sum ${x.unpaid ? '' : 'done'}"><small>${x.unpaid ? t('unpaidLeft', x.unpaid) : t('allPaid')}</small><b>${x.unpaid ? fmtMoney(x.unpaidSum) : ic('check')}</b></div>` : ''}</div>`;
   }
   function renderCost() {
@@ -1240,8 +1395,8 @@
     const rows = rowsByName(c.rows).map((r) => `<div class="crow ${r.on ? '' : 'off'} ${r.on && r.paid ? 'is-paid' : ''}">
         <div class="crow-top">
           <button class="check ${r.on ? 'on' : ''}" data-act="costToggle" data-id="${esc(r.id)}" aria-label="include">${ic('check')}</button>
-          <span class="pname">${esc(rowName(r))}<small class="xshare" id="xs-${esc(r.id)}">${extraShare(r, c) ? `${t('extraShort')} +${fmtMoney(extraShare(r, c))}` : ''}</small></span>
-          <span class="amt" id="amt-${esc(r.id)}">${fmtMoney(rowAmount(r, c))}</span>
+          <span class="pname">${esc(rowName(r))}<small class="xshare" id="xs-${esc(r.id)}">${shareNote(r, c)}</small></span>
+          <span class="amt" id="amt-${esc(r.id)}">${fmtDue(rowAmount(r, c))}</span>
           ${r.on ? `<button class="paid-btn ${r.paid ? 'on' : ''}" data-act="costPaid" data-id="${esc(r.id)}" aria-pressed="${!!r.paid}">${ic('check')}${t('paid')}</button>` : ''}
         </div>
         <div class="crow-bot">
@@ -1271,6 +1426,7 @@
           <div class="chips">${others.map((m) => `<button class="chip dashed" data-act="costAdd" data-id="${esc(m.id)}">${ic('plus')}${esc(m.name)}</button>`).join('')}</div>` : ''}
       </div>
       ${extrasCardHTML(c)}
+      ${betsCardHTML(c)}
       <div class="card hero" id="costTotals">${costTotalsHTML(c)}</div>
       <div class="actions">
         <button class="btn ghost" data-act="costImg" data-mode="save">${ic('download')}${t('saveImage')}</button>
@@ -1280,10 +1436,13 @@
   function refreshCostNumbers() {
     const c = costDoc();
     c.rows.forEach((r) => {
-      const el = $(`#amt-${r.id}`); if (el) el.textContent = fmtMoney(rowAmount(r, c));
-      const xs = $(`#xs-${r.id}`); if (xs) xs.textContent = extraShare(r, c) ? `${t('extraShort')} +${fmtMoney(extraShare(r, c))}` : '';
+      const el = $(`#amt-${r.id}`); if (el) el.textContent = fmtDue(rowAmount(r, c));
+      const xs = $(`#xs-${r.id}`); if (xs) xs.textContent = shareNote(r, c);
     });
     (c.extras || []).forEach((x) => { const h = $(`#xh-${x.id}`); if (h) h.textContent = extraHint(x, c); });
+    (c.bets || []).forEach((b) => {
+      const h = $(`#br-${b.id}`); if (h) h.innerHTML = betResultHTML(b, c);
+    });
     $('#costTotals').innerHTML = costTotalsHTML(c);
     const tc = $('.tcosts'), groups = tc && costTeams(c);
     if (groups) tc.outerHTML = costTeamsHTML(c, groups);
@@ -1720,7 +1879,7 @@
   }
 
   /* ───────── Documents (guide, policies) ───────── */
-  const APP_VERSION = '1.0.10'; // the Play Store app version: tools/make-cap.mjs reads it as the app's versionName
+  const APP_VERSION = '1.0.11'; // the Play Store app version: tools/make-cap.mjs reads it as the app's versionName
   const docOf = (k) => (window.BB_DOCS[lang()] || window.BB_DOCS.ko)[k];
   function showDoc(k) {
     const d = docOf(k), m = $('#modal');
@@ -1947,6 +2106,11 @@
     const hasX = on.some((r) => extraShare(r, c));
     const xCol = hasX ? [{ t: t('extraShort'), w: 1.5, al: 'r' }] : [];
     const xCell = (v) => (hasX ? [v ? '+' + fmtMoney(v) : '–'] : []);
+    // Side bets get their own 내기 column (signed: winners may pay less) and a table of who lost
+    const hasB = on.some((r) => betShare(r, c));
+    if (hasB) xCol.push({ t: t('betShort'), w: 1.6, al: 'r' });
+    const sumOf = (rows, f) => Math.round(rows.reduce((a, r) => a + f(r, c), 0) * 100) / 100;
+    const cellsFor = (rows) => [...xCell(sumOf(rows, extraShare)), ...(hasB ? [sumOf(rows, betShare) ? fmtSigned(sumOf(rows, betShare)) : '–'] : [])];
     if (groups && ui.costView === 'team') {
       const teamName = (id) => { const g = groups.find((gg) => gg.rows.some((r) => r.id === id)); return g && g.ti >= 0 ? `${TEAMS[g.ti]} · ` : ''; };
       return [
@@ -1955,14 +2119,14 @@
           type: 'table', title: t('teamSettle'),
           cols: [{ t: t('team'), w: 2.2, al: 'l', bold: true }, { t: t('people'), w: 1, al: 'c' }, { t: t('games'), w: 1, al: 'c' }, ...xCol, { t: t('amount'), w: 1.8, al: 'r', gold: true }],
           rows: groups.map((g) => ({ cells: [g.ti === -1 ? t('noTeam') : teamImgLabel(db.sessions[c.date], g.ti), g.rows.length, g.games,
-            ...xCell(Math.round(g.rows.reduce((a, r) => a + extraShare(r, c), 0) * 100) / 100), fmtMoney(g.total)] })),
+            ...cellsFor(g.rows), fmtMoney(g.total)] })),
         },
         {
           type: 'table', title: t('perPersonTitle'),
           cols: [{ t: t('name'), w: 2.6, al: 'l', bold: true }, { t: t('games'), w: 1, al: 'c' }, { t: t('shoes'), w: 1, al: 'c' }, ...xCol, { t: t('amount'), w: 1.8, al: 'r', gold: true }],
-          rows: groups.flatMap((g) => g.rows).map((r) => ({ cells: [teamName(r.id) + rowName(r), r.games, r.shoes ? '✓' : '–', ...xCell(extraShare(r, c)), fmtMoney(rowAmount(r, c))] })),
+          rows: groups.flatMap((g) => g.rows).map((r) => ({ cells: [teamName(r.id) + rowName(r), r.games, r.shoes ? '✓' : '–', ...cellsFor([r]), fmtDue(rowAmount(r, c))] })),
         },
-        ...extraBlocks(c),
+        ...extraBlocks(c), ...betBlocks(c),
         { type: 'kv', big: true, items: [[t('people'), String(x.people)], [t('totalGames'), String(x.games)], [t('grandTotal'), fmtMoney(x.total)]] },
       ];
     }
@@ -1971,9 +2135,9 @@
       {
         type: 'table', title: t('perPersonTitle'),
         cols: [{ t: t('name'), w: 2.6, al: 'l', bold: true }, { t: t('games'), w: 1, al: 'c' }, { t: t('shoes'), w: 1, al: 'c' }, ...xCol, { t: t('amount'), w: 1.8, al: 'r', gold: true }],
-        rows: on.map((r) => ({ cells: [rowName(r), r.games, r.shoes ? '✓' : '–', ...xCell(extraShare(r, c)), fmtMoney(rowAmount(r, c))] })),
+        rows: on.map((r) => ({ cells: [rowName(r), r.games, r.shoes ? '✓' : '–', ...cellsFor([r]), fmtDue(rowAmount(r, c))] })),
       },
-      ...extraBlocks(c),
+      ...extraBlocks(c), ...betBlocks(c),
       { type: 'kv', big: true, items: [[t('people'), String(x.people)], [t('totalGames'), String(x.games)], [t('grandTotal'), fmtMoney(x.total)]] },
     ];
   }
@@ -1989,6 +2153,20 @@
         return { cells: [x.label || t('extraCosts'), who, fmtMoney(x.amount)] };
       }),
     }];
+  }
+  function betBlocks(c) {
+    const s = db.sessions[c.date];
+    const rows = (c.bets || []).flatMap((b) => {
+      const res = betResult(b, c);
+      if (res.err || (b.what !== 'fees' && !b.amount)) return [];
+      const rule = `${t(b.kind === 'team' ? 'betTeam' : 'betLow')}${b.hdcp ? '' : ` (${t('betScratch')})`}`;
+      return res.units.map((u) => ({ cells: [`${u.label} · ${rule}`,
+        u.lose.map((x) => (res.teams ? teamImgLabel(s, x.key) : rowName(c.rows.find((r) => r.id === x.key) || { id: x.key, name: '?' }))).join(', '),
+        b.what === 'fees' ? fmtMoney(u.sum) : `${fmtMoney(b.amount)} × ${u.losers.length}`] })).filter((row, i) => res.units[i].sum);
+    });
+    if (!rows.length) return [];
+    return [{ type: 'table', title: t('betTitle'),
+      cols: [{ t: t('betRule'), w: 3, al: 'l', bold: true }, { t: t('betLoser'), w: 1.8, al: 'l' }, { t: t('amount'), w: 1.8, al: 'r', gold: true }], rows }];
   }
   const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const blobBase64 = (blob) => new Promise((resolve, reject) => {
@@ -2748,6 +2926,7 @@
         if (!c) return;
         c.gameFee = conv(c.gameFee); c.shoeFee = conv(c.shoeFee);
         (c.extras || []).forEach((x) => { x.amount = conv(x.amount); });
+        (c.bets || []).forEach((b) => { b.amount = conv(b.amount); });
       });
       db.feeDefaults.gameFee = conv(db.feeDefaults.gameFee); db.feeDefaults.shoeFee = conv(db.feeDefaults.shoeFee);
       db.settings.currency = to;
@@ -2905,6 +3084,21 @@
       }
       commitCost(c); render();
     },
+    betAdd() {
+      const c = costDoc(), s = db.sessions[c.date];
+      (c.bets = c.bets || []).push({ id: uid(), kind: hasRecord(s) && s.teamMode ? 'team' : 'low', basis: 'game', amount: 0, hdcp: true, to: 'others', what: 'fees' });
+      commitCost(c); render();
+      const inputs = $$('.bitem [data-inp="betAmt"]'); if (inputs.length) inputs[inputs.length - 1].focus();
+    },
+    betDel(el) { const c = costDoc(); c.bets = (c.bets || []).filter((b) => b.id !== el.dataset.id); commitCost(c); render(); },
+    betSet(el) {
+      const c = costDoc(), b = (c.bets || []).find((x) => x.id === el.dataset.id), k = el.dataset.k;
+      if (!b || !['kind', 'basis', 'to', 'what'].includes(k)) return;
+      if (k === 'what') { if (el.dataset.v === 'fees') b.what = 'fees'; else delete b.what; } else b[k] = el.dataset.v;
+      commitCost(c); render();
+    },
+    betShoes(el) { const c = costDoc(), b = (c.bets || []).find((x) => x.id === el.dataset.id); if (!b) return; if (b.shoes) delete b.shoes; else b.shoes = true; commitCost(c); render(); },
+    betHdcp(el) { const c = costDoc(), b = (c.bets || []).find((x) => x.id === el.dataset.id); if (!b) return; b.hdcp = !b.hdcp; commitCost(c); render(); },
     costRemove(el) { const c = costDoc(); c.rows = c.rows.filter((x) => x.id !== el.dataset.id); commitCost(c); render(); },
     costAdd(el) {
       const c = costDoc(), m = memberById(el.dataset.id), s = db.sessions[ui.date];
@@ -3020,6 +3214,11 @@
       const c = costDoc(), x = (c.extras || []).find((e) => e.id === el.dataset.id);
       if (!x) return;
       if (k === 'extraAmt') x.amount = readMoneyInput(el, 'extra'); else x.label = el.value.slice(0, 20);
+      commitCost(c); refreshCostNumbers();
+    } else if (k === 'betAmt') {
+      const c = costDoc(), b = (c.bets || []).find((x) => x.id === el.dataset.id);
+      if (!b) return;
+      b.amount = readMoneyInput(el, 'fee');
       commitCost(c); refreshCostNumbers();
     }
   });
