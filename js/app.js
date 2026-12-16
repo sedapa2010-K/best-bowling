@@ -43,6 +43,12 @@
       extraPickOne: '부담할 사람을 선택하세요', extraNoOne: '정산에 포함된 사람이 없어요', extraNeedOne: '최소 한 명은 선택해야 해요', extraShort: '기타',
       betTitle: '내기 정산', betAdd: '내기 추가', betEmpty: '꼴찌 부담 같은 내기를 정하면 그날 점수로 자동 정산해요.', betEmptyTeam: '진 팀 부담, 꼴찌 부담 같은 내기를 정하면 그날 점수로 자동 정산해요.',
       betFees: '이긴 쪽 게임비', betFixed: '금액 정하기', betFeesHint: '이긴 쪽 게임비를 진 쪽이 나눠서 대신 내요. 신발 대여비와 기타 금액은 각자 내요.', betFeesHintShoes: '이긴 쪽 게임비와 신발 대여비를 진 쪽이 나눠서 대신 내요. 기타 금액은 각자 내요.', getBack: '{0} 받기',
+      certBtnShort: '인증서 만들기', drawBtn: '뽑기', drawTitle: '뽑기', drawPen: '벌칙', drawPerson: '사람', drawOrder: '순서', drawSpin: '돌리기', drawAgain: '다시 돌리기', drawShuffle: '순서 섞기',
+      drawWho: '벌칙 받을 사람', drawLastHint: '오늘 꼴찌가 먼저 골라져 있어요', drawPool: '뽑을 사람', drawReady: '버튼을 눌러 돌려 보세요!', drawOrderHint: '이 순서대로 던져요',
+      drawToCost: '정산 기타 금액에 추가', drawAddedBtn: '정산에 추가했어요', drawAdded: '{0} 님 부담으로 정산 기타 금액에 넣었어요', drawPickWho: '벌칙 받을 사람을 먼저 골라 주세요',
+      drawList: '벌칙 목록', drawEditBtn: '편집', drawPenAdd: '벌칙 추가', drawPenPh: '벌칙 내용', drawPenHint: '금액을 넣은 벌칙은 뽑힌 뒤 정산 기타 금액으로 보낼 수 있어요.',
+      drawNeedPen: '벌칙을 하나 이상 넣어 주세요', drawNeed2: '두 명 이상 골라 주세요',
+      penDefaults: '음료 쏘기:10000|간식 쏘기:15000|다음 게임비 내기:3000|다음 게임 반대 손으로 투구:0|다음 게임 양손으로 투구:0|모두의 공 닦아 주기:0',
       betWhoOne: '{0} 님이', betWhoMany: '{0} 님이 각각', betWhoTeam: '{0} {1}명이 각각', betHintEx: '{0} 예시: ', betAbout: '약 {0}',
       betHintPool: '{0} {1} 더 내고, {2}명 모두 {3}씩 덜 내요', betHintOthers: '{0} {1} 더 내고, 이긴 {2}명이 {3}씩 덜 내요',
       betHintPoolGen: '지는 사람이 1인당 {0} 더 내고, 그 돈만큼 진 사람 포함 모두가 나눠서 덜 내요', betHintOthersGen: '지는 사람이 1인당 {0} 더 내고, 그 돈만큼 이긴 사람들만 나눠서 덜 내요',
@@ -118,6 +124,12 @@
       extraPickOne: 'Choose who pays', extraNoOne: 'No one is included in the settlement', extraNeedOne: 'Pick at least one person', extraShort: 'Extra',
       betTitle: 'Side bets', betAdd: 'Add bet', betEmpty: 'Set a bet such as "last place pays" and it is settled from the day\'s scores.', betEmptyTeam: 'Set a bet such as "losing team pays" and it is settled from the day\'s scores.',
       betFees: "Winners' game fees", betFixed: 'Set amount', betFeesHint: "The losers split the winners' game fees. Shoe rental and extras stay with each person.", betFeesHintShoes: "The losers split the winners' game fees and shoe rental. Extras stay with each person.", getBack: 'Gets {0} back',
+      certBtnShort: 'Certificate', drawBtn: 'Draw', drawTitle: 'Draw', drawPen: 'Penalty', drawPerson: 'Person', drawOrder: 'Order', drawSpin: 'Spin', drawAgain: 'Spin again', drawShuffle: 'Shuffle',
+      drawWho: 'Who gets the penalty', drawLastHint: "Today's last place is picked first", drawPool: 'Draw from', drawReady: 'Tap the button to spin!', drawOrderHint: 'Bowl in this order',
+      drawToCost: 'Add to settle extras', drawAddedBtn: 'Added to settle', drawAdded: 'Added to settle extras, paid by {0}', drawPickWho: 'Pick who gets the penalty first',
+      drawList: 'Penalties', drawEditBtn: 'Edit', drawPenAdd: 'Add penalty', drawPenPh: 'Penalty', drawPenHint: 'A penalty with an amount can be sent to settle extras once drawn.',
+      drawNeedPen: 'Add at least one penalty', drawNeed2: 'Pick at least two people',
+      penDefaults: 'Buy drinks:10000|Buy snacks:15000|Pay for the next game:3000|Next game with your other hand:0|Next game two-handed:0|Wipe everyone\'s balls:0',
       betWhoOne: '{0} pays', betWhoMany: '{0} each pay', betWhoTeam: '{0} ({1}) each pay', betHintEx: 'e.g. {0}: ', betAbout: 'about {0}',
       betHintPool: '{0} {1} more; all {2} pay {3} less each', betHintOthers: '{0} {1} more; the {2} winners pay {3} less each',
       betHintPoolGen: 'Each loser pays {0} more, and everyone, losers included, shares it as a discount', betHintOthersGen: 'Each loser pays {0} more, and only the winners share it as a discount',
@@ -266,6 +278,9 @@
         ...(st.kpTurn === 'frame' ? { kpTurn: 'frame' } : {}),
         ...(isObj(st.hdcpCalc) ? { hdcpCalc: { base: clampInt(st.hdcpCalc.base, 0, 300, 200), pct: clampInt(st.hdcpCalc.pct, 0, 100, 80), games: clampInt(st.hdcpCalc.games, 1, 200, 20) } } : {}) },
       feeDefaults: { gameFee: Math.min(MONEY_MAX.fee, money(fee.gameFee, 3000)), shoeFee: Math.min(MONEY_MAX.fee, money(fee.shoeFee, 1500)) },
+      // Penalty list for the draw (only once the user edits it; otherwise the built-in list is shown)
+      ...(Array.isArray(d.penalties) ? { penalties: d.penalties.slice(0, 20).filter((p) => isObj(p) && ID_RE.test(p.id))
+        .map((p) => ({ id: p.id, label: str(p.label, 20), amount: capMoney(p.amount, 'extra') })) } : {}),
     };
   }
   function load() {
@@ -947,7 +962,8 @@
           <button class="btn ghost" data-act="recImg" data-mode="save">${ic('download')}${t('saveImage')}</button>
           <button class="btn gold" data-act="recImg" data-mode="share">${ic('share')}${t('share')}</button>
         </div>
-        <button class="btn block cert-btn" data-act="certOpen">${crownArt()}${t('certBtn')}</button>`;
+        <div class="fun-btns"><button class="btn cert-btn" data-act="certOpen">${crownArt()}${t('certBtnShort')}</button>
+          <button class="btn cert-btn draw-btn" data-act="drawOpen">${ic('dice')}${t('drawBtn')}</button></div>`;
     } else {
       h += `<div class="empty">${esc(t('pickHint')).replace('\n', '<br>')}</div>`;
     }
@@ -1879,7 +1895,7 @@
   }
 
   /* ───────── Documents (guide, policies) ───────── */
-  const APP_VERSION = '1.0.11'; // the Play Store app version: tools/make-cap.mjs reads it as the app's versionName
+  const APP_VERSION = '1.0.12'; // the Play Store app version: tools/make-cap.mjs reads it as the app's versionName
   const docOf = (k) => (window.BB_DOCS[lang()] || window.BB_DOCS.ko)[k];
   function showDoc(k) {
     const d = docOf(k), m = $('#modal');
@@ -1943,6 +1959,205 @@
     m.innerHTML = `<div class="dialog preview"><img src="${url}" alt=""><p>${t('longPress')}</p><button class="btn gold block" data-r="1">${t('close')}</button></div>`;
     m.hidden = false;
     m.onclick = (e) => { if (e.target.closest('[data-r]') || e.target === m) { m.hidden = true; m.onclick = null; } };
+  }
+
+
+  /* ───────── Draw: penalty roulette, random person, bowling order (record tab) ───────── */
+  // The penalty list is kept in db.penalties once edited; until then the built-in list for the language is used
+  // (amounts in won, converted to the current currency). A drawn penalty with an amount can be added to that
+  // day's settle sheet as an extra paid by one person.
+  let draw = null, drawTimer = null;
+  const PEN_MAX = 20;
+  function penalties() {
+    if (Array.isArray(db.penalties)) return db.penalties;
+    return t('penDefaults').split('|').map((x, i) => {
+      const [label, won] = x.split(':');
+      return { id: `pd${i}00`, label, amount: roundCur(toInt(won) * CUR_RATE[currency()], currency()) };
+    });
+  }
+  const ownPenalties = () => (db.penalties = penalties().map((p) => ({ ...p })));
+  function drawPool() {
+    const s = sess();
+    return hasRecord(s) ? playersByName(s).map((p) => ({ id: p.id, name: pname(p) })) : membersByName().map((m) => ({ id: m.id, name: m.name }));
+  }
+  // Today's last place (lowest total among people who bowled), offered first as the one who gets the penalty.
+  function lastPlace() {
+    const s = sess();
+    if (!hasRecord(s)) return null;
+    const st = playerStats(s).filter((x) => x.played > 0);
+    return st.length > 1 ? st[st.length - 1].p.id : null;
+  }
+  function openDraw() {
+    const pool = drawPool();
+    draw = { mode: 'pen', result: null, who: lastPlace(), pool: pool.map((p) => p.id), order: null, edit: false, added: false, spinning: false };
+    const m = $('#modal');
+    m.className = 'modal doc-modal';
+    m.hidden = false;
+    m.onclick = (e) => { if (e.target === m) closeDraw(); };
+    renderDraw();
+  }
+  function closeDraw() {
+    clearTimeout(drawTimer); drawTimer = null; draw = null;
+    const m = $('#modal');
+    m.hidden = true; m.onclick = null; m.className = 'modal'; m.innerHTML = '';
+  }
+  function drawResultHTML() {
+    const pool = drawPool(), nm = (id) => (pool.find((p) => p.id === id) || {}).name || '?';
+    if (draw.mode === 'order') {
+      if (!draw.order) return `<div class="draw-box"><span class="draw-idle">${t('drawReady')}</span></div>`;
+      return `<ol class="draw-order ${draw.spinning ? 'spin' : 'done'}">${draw.order.map((id) => `<li>${esc(nm(id))}</li>`).join('')}</ol>`;
+    }
+    const items = reelItems();
+    const cur = items.find((x) => x.id === draw.result);
+    return `<div class="slot" aria-hidden="true"><span class="slot-mark l"></span><span class="slot-mark r"></span>
+        <div class="slot-strip" id="slotStrip">${slotRows(items, slotStill(items))}</div></div>
+      <div class="draw-out ${draw.result && !draw.spinning ? 'done' : ''}">${cur
+        ? `<b id="drawOut">${esc(cur.label)}</b><small id="drawAmt">${cur.amount ? fmtMoney(cur.amount) : ''}</small>`
+        : `<span class="draw-idle">${t(items.length ? 'drawReady' : draw.mode === 'pen' ? 'drawNeedPen' : 'drawNeed2')}</span>`}</div>`;
+  }
+  // Reel rows: the penalties, or the people still in the draw.
+  function reelItems() {
+    if (draw.mode === 'pen') return penalties().map((p) => ({ id: p.id, label: p.label || '?', amount: p.amount }));
+    return drawPool().filter((p) => draw.pool.includes(p.id)).map((p) => ({ id: p.id, label: p.name, amount: 0 }));
+  }
+  // Slot machine reel (penalty / person): a column of rows behind a 3-row window; the middle row is the pick.
+  const SLOT_H = 56;
+  const slotRow = (x) => `<div class="slot-row">${x ? `<b>${esc(x.label)}</b>${x.amount ? `<small>${fmtMoney(x.amount)}</small>` : ''}` : ''}</div>`;
+  const slotRows = (items, list) => list.map((i) => slotRow(items[i])).join('');
+  // The resting reel: the row above, the current one (the last result, else the first item) and the row below.
+  function slotStill(items) {
+    const n = items.length;
+    if (!n) return [-1, -1, -1];
+    const k = Math.max(0, items.findIndex((x) => x.id === draw.result));
+    draw.reel = k;
+    return [(k - 1 + n) % n, k, (k + 1) % n];
+  }
+  function renderDraw() {
+    const m = $('#modal'), pool = drawPool(), pens = penalties();
+    const seg = `<div class="seg draw-seg">${[['pen', 'drawPen'], ['person', 'drawPerson'], ['order', 'drawOrder']].map(([k, l]) =>
+      `<button class="${draw.mode === k ? 'on' : ''}" data-act="drawMode" data-v="${k}">${t(l)}</button>`).join('')}</div>`;
+    let body = '';
+    if (draw.mode === 'pen') {
+      const p = !draw.spinning && draw.result && pens.find((x) => x.id === draw.result);
+      const canAdd = p && p.amount > 0;
+      body = `<div class="draw-f"><span class="field-l">${t('drawWho')}</span>
+          <div class="chips">${pool.map((q) => `<button class="chip ${draw.who === q.id ? 'on' : ''}" data-act="drawWho" data-id="${esc(q.id)}">${draw.who === q.id ? ic('check') : ''}${esc(q.name)}</button>`).join('')}</div>
+          ${draw.who && draw.who === lastPlace() ? `<p class="hint">${t('drawLastHint')}</p>` : ''}</div>
+        <button class="btn gold block draw-go" data-act="drawSpin" ${draw.spinning ? 'disabled' : ''}>${ic('dice')}${t(draw.result ? 'drawAgain' : 'drawSpin')}</button>
+        ${canAdd ? `<button class="btn block ${draw.added ? 'ghost' : 'outline'} draw-cost" data-act="drawToCost" ${draw.added ? 'disabled' : ''}>${ic(draw.added ? 'check' : 'receipt')}${t(draw.added ? 'drawAddedBtn' : 'drawToCost')}</button>` : ''}
+        <div class="draw-list">
+          <div class="card-h"><h3>${t('drawList')} <small>${pens.length}</small></h3><button class="btn sm ghost" data-act="drawEdit">${draw.edit ? ic('check') : ic('edit')}${t(draw.edit ? 'done' : 'drawEditBtn')}</button></div>
+          ${draw.edit ? `${pens.map((x) => `<div class="pen-row">
+              <input class="field" type="text" maxlength="20" placeholder="${t('drawPenPh')}" data-inp="penLabel" data-id="${esc(x.id)}" value="${esc(x.label)}">
+              <div class="fee xamt">${moneyInput('amount', x.amount, 'penAmt', x.id)}</div>
+              <button class="x-btn" data-act="drawPenDel" data-id="${esc(x.id)}" aria-label="${t('delete')}">${ic('x')}</button></div>`).join('')}
+            ${pens.length < PEN_MAX ? `<button class="btn sm ghost" data-act="drawPenAdd">${ic('plus')}${t('drawPenAdd')}</button>` : ''}
+            <p class="hint">${t('drawPenHint')}</p>`
+          : `<div class="pen-chips">${pens.map((x) => `<span class="${draw.result === x.id && !draw.spinning ? 'on' : ''}">${esc(x.label)}${x.amount ? ` <small>${fmtMoney(x.amount)}</small>` : ''}</span>`).join('')}</div>`}
+        </div>`;
+    } else {
+      body = `<div class="draw-f"><span class="field-l">${t('drawPool')}</span>
+          <div class="chips">${pool.map((q) => { const on = draw.pool.includes(q.id); return `<button class="chip ${on ? 'on' : ''}" data-act="drawPool" data-id="${esc(q.id)}">${on ? ic('check') : ''}${esc(q.name)}</button>`; }).join('')}</div></div>
+        <button class="btn gold block draw-go" data-act="drawSpin" ${draw.spinning ? 'disabled' : ''}>${ic(draw.mode === 'order' ? 'shuffle' : 'dice')}${t(draw.mode === 'order' ? 'drawShuffle' : draw.result ? 'drawAgain' : 'drawSpin')}</button>
+        ${draw.mode === 'order' && draw.order && !draw.spinning ? `<p class="hint">${t('drawOrderHint')}</p>` : ''}`;
+    }
+    m.innerHTML = `<div class="doc draw" role="dialog" aria-label="${t('drawTitle')}">
+      <div class="doc-h"><h2>${ic('dice')}${t('drawTitle')}</h2><button class="icon-btn" data-act="drawClose" aria-label="${t('close')}">${ic('x')}</button></div>
+      <div class="doc-body">${seg}<div id="drawRes">${drawResultHTML()}</div>${body}</div></div>`;
+  }
+  const rnd = (n) => Math.floor(Math.random() * n);
+  function shuffled(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  // Slot spin (penalty / person): the result is picked first; the reel is built from the current row through the
+  // items in order, several times round, ending on the result, and slides up with an ease-out so it lands there.
+  function slotSpin(items) {
+    const n = items.length, k = rnd(n);
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const from = Math.min(draw.reel || 0, n - 1);
+    const steps = (reduce ? 1 : Math.max(4, Math.ceil(30 / n))) * n + ((k - from) % n + n) % n;
+    const list = [(from - 1 + n) % n];
+    for (let i = 0; i <= steps + 1; i++) list.push((from + i) % n); // list[1] = from … list[steps + 1] = k, then one more row
+    const ms = reduce ? 600 : 3600;
+    draw.spinning = true; draw.added = false; draw.result = null;
+    renderDraw();
+    const strip = $('#slotStrip');
+    if (!strip) return;
+    strip.innerHTML = slotRows(items, list);
+    strip.style.transform = 'translateY(0)';
+    void strip.getBoundingClientRect();
+    strip.classList.add('blur');
+    strip.style.transition = `transform ${ms}ms cubic-bezier(.12,.6,.1,1)`;
+    strip.style.transform = `translateY(${-steps * SLOT_H}px)`;
+    // the result line under the reel shows the row passing the window
+    const box = $('.draw-out');
+    let last = -1;
+    const live = () => {
+      if (!draw || !draw.spinning) return;
+      const m = getComputedStyle(strip).transform.match(/matrix\(([^)]+)\)/);
+      if (m) {
+        const y = -Number(m[1].split(',')[5]);
+        const row = Math.min(list.length - 1, Math.round(y / SLOT_H) + 1);
+        if (row !== last && box) { last = row; box.innerHTML = `<b>${esc(items[list[row]].label)}</b>`; }
+        if (y > steps * SLOT_H * 0.9) strip.classList.remove('blur');
+      }
+      requestAnimationFrame(live);
+    };
+    requestAnimationFrame(live);
+    clearTimeout(drawTimer);
+    drawTimer = setTimeout(() => {
+      if (!draw) return;
+      draw.spinning = false; draw.result = items[k].id;
+      renderDraw();
+      if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) { /* not supported */ }
+    }, ms + 80);
+  }
+  // Order: the list flicks through shuffles, slowing down, and lands on an order chosen up front.
+  function drawSpin() {
+    const pens = penalties(), pool = drawPool().filter((p) => draw.pool.includes(p.id));
+    if (draw.mode === 'pen' && !pens.length) { toast(t('drawNeedPen')); return; }
+    if (draw.mode !== 'pen' && pool.length < 2) { toast(t('drawNeed2')); return; }
+    if (draw.mode !== 'order') { slotSpin(reelItems()); return; }
+    const ids = pool.map((p) => p.id);
+    const final = draw.mode === 'order' ? shuffled(ids) : ids[rnd(ids.length)];
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const steps = reduce ? 1 : 16;
+    let i = 0;
+    draw.spinning = true; draw.added = false;
+    draw.result = draw.mode === 'order' ? null : ids[rnd(ids.length)];
+    if (draw.mode === 'order') draw.order = shuffled(ids);
+    renderDraw();
+    const tick = () => {
+      if (!draw) return;
+      i++;
+      if (i >= steps) {
+        draw.spinning = false;
+        if (draw.mode === 'order') draw.order = final; else draw.result = final;
+        renderDraw();
+        if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) { /* not supported */ }
+        return;
+      }
+      if (draw.mode === 'order') draw.order = shuffled(ids);
+      else { let next; do { next = ids[rnd(ids.length)]; } while (ids.length > 1 && next === draw.result); draw.result = next; }
+      const box = $('#drawRes'); if (box) box.innerHTML = drawResultHTML();
+      drawTimer = setTimeout(tick, 40 + i * i * 1.1);
+    };
+    drawTimer = setTimeout(tick, 45);
+  }
+  // The drawn penalty becomes an extra on that day's settle sheet, paid by the chosen person.
+  function drawToCost() {
+    const p = penalties().find((x) => x.id === draw.result);
+    if (!p || !p.amount) return;
+    if (!draw.who) { toast(t('drawPickWho')); return; }
+    const c = costDoc();
+    if (!c.rows.some((r) => r.id === draw.who)) {
+      const q = drawPool().find((x) => x.id === draw.who);
+      c.rows.push({ id: draw.who, name: q ? q.name : '', on: true, games: 1, shoes: true });
+    }
+    const r = c.rows.find((x) => x.id === draw.who); r.on = true;
+    (c.extras = c.extras || []).push({ id: uid(), label: p.label.slice(0, 20), amount: Math.min(p.amount, moneyMax('extra')), mode: 'one', who: [draw.who] });
+    commitCost(c);
+    draw.added = true;
+    toast(t('drawAdded', rowName(r)));
+    renderDraw();
   }
 
   /* ───────── Image export (drawn on canvas, works offline) ───────── */
@@ -2928,6 +3143,7 @@
         (c.extras || []).forEach((x) => { x.amount = conv(x.amount); });
         (c.bets || []).forEach((b) => { b.amount = conv(b.amount); });
       });
+      (db.penalties || []).forEach((p) => { p.amount = conv(p.amount); });
       db.feeDefaults.gameFee = conv(db.feeDefaults.gameFee); db.feeDefaults.shoeFee = conv(db.feeDefaults.shoeFee);
       db.settings.currency = to;
       save(); render();
@@ -3005,6 +3221,26 @@
       delete db.sessions[ui.date]; ui.draft = null; ui.kp = null; save(); render();
     },
     certOpen() { openCert(); },
+    drawOpen() { openDraw(); },
+    drawClose() { closeDraw(); },
+    drawMode(el) { if (!draw || draw.spinning) return; clearTimeout(drawTimer); draw.mode = el.dataset.v; draw.result = null; draw.order = null; draw.added = false; renderDraw(); },
+    drawWho(el) { if (!draw) return; draw.who = draw.who === el.dataset.id ? null : el.dataset.id; renderDraw(); },
+    drawPool(el) {
+      if (!draw || draw.spinning) return;
+      const id = el.dataset.id;
+      draw.pool = draw.pool.includes(id) ? draw.pool.filter((x) => x !== id) : draw.pool.concat(id);
+      renderDraw();
+    },
+    drawSpin() { if (draw && !draw.spinning) drawSpin(); },
+    drawToCost() { if (draw && !draw.added) drawToCost(); },
+    drawEdit() { if (!draw || draw.spinning) return; draw.edit = !draw.edit; renderDraw(); },
+    drawPenAdd() {
+      const list = ownPenalties();
+      if (list.length >= PEN_MAX) return;
+      list.push({ id: uid(), label: '', amount: 0 }); save(); renderDraw();
+      const ins = $$('.pen-row input[data-inp="penLabel"]'); if (ins.length) ins[ins.length - 1].focus();
+    },
+    drawPenDel(el) { db.penalties = ownPenalties().filter((p) => p.id !== el.dataset.id); if (draw.result === el.dataset.id) draw.result = null; save(); renderDraw(); },
     goToday() { pickDate(ymd(new Date())); },
     recImg(el) {
       withBusy(async () => {
@@ -3215,6 +3451,11 @@
       if (!x) return;
       if (k === 'extraAmt') x.amount = readMoneyInput(el, 'extra'); else x.label = el.value.slice(0, 20);
       commitCost(c); refreshCostNumbers();
+    } else if (k === 'penLabel' || k === 'penAmt') {
+      const list = ownPenalties(), p = list.find((x) => x.id === el.dataset.id);
+      if (!p) return;
+      if (k === 'penAmt') p.amount = readMoneyInput(el, 'extra'); else p.label = el.value.slice(0, 20);
+      save();
     } else if (k === 'betAmt') {
       const c = costDoc(), b = (c.bets || []).find((x) => x.id === el.dataset.id);
       if (!b) return;

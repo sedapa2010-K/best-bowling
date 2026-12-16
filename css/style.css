@@ -1044,3 +1044,68 @@ body.kp-open .toast { bottom: calc(340px + env(safe-area-inset-bottom)); }
 .bitem .bet-fees { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .bitem .bet-fees .bet-fees-hint { margin: 0; flex: 1 1 auto; min-width: 0; }
 .bitem .bet-fees .pill { flex: 0 0 auto; height: 38px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
+
+/* ───────── Draw (record tab): penalty roulette, random person, order ───────── */
+.fun-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.fun-btns .cert-btn { margin-top: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 10px; }
+.fun-btns .draw-btn .ic { width: 20px; height: 20px; }
+.doc.draw .doc-h h2 { display: flex; align-items: center; gap: 8px; }
+.doc.draw .doc-h h2 .ic { color: var(--gold); width: 22px; height: 22px; }
+.doc.draw .doc-body { padding-top: 16px; }
+.draw-seg { margin-bottom: 14px; }
+.draw-box { min-height: 124px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 18px 14px; text-align: center;
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 22%, var(--surface)), var(--surface) 70%); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); }
+.draw-box b { font-size: 24px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+.draw-box small { font-size: 15px; font-weight: 700; color: var(--gold); }
+.draw-box small:empty { display: none; }
+.draw-box .draw-idle { color: var(--muted); font-size: 14.5px; }
+.draw-box.spin b { opacity: .75; }
+.draw-box.done b { color: var(--gold); animation: drawPop .35s ease-out; }
+@keyframes drawPop { 0% { transform: scale(.7); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.draw-order { margin: 0; padding: 14px 16px 14px 40px; border-radius: 20px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); columns: 2; column-gap: 24px; }
+.draw-order li { font-weight: 700; padding: 3px 0; break-inside: avoid; }
+.draw-order li::marker { color: var(--gold); font-weight: 800; }
+.draw-order.spin li { opacity: .7; }
+.draw-f { margin-top: 16px; }
+.draw-f .field-l { display: block; margin-bottom: 8px; }
+.draw-f .chips { gap: 6px; }
+.draw-f .chip { height: 34px; padding: 0 12px; font-size: 13.5px; }
+.draw-f .hint { margin: 8px 0 0; font-size: 12.5px; }
+.draw-go { margin-top: 16px; gap: 8px; }
+.draw-cost { margin-top: 8px; gap: 8px; }
+.btn.outline { border: 1px solid var(--gold); color: var(--gold); background: var(--surface); }
+.draw-list { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.draw-list h3 small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.pen-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pen-chips span { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.pen-chips span small { color: var(--gold); font-weight: 700; margin-left: 2px; }
+.pen-chips span.on { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 700; }
+.pen-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pen-row .field { flex: 1 1 auto; min-width: 0; height: 42px; }
+.pen-row .fee.xamt { flex: 0 0 120px; padding: 0 10px; height: 42px; display: flex; align-items: center; border-radius: 12px; background: var(--surface); border: 1px solid var(--line-strong); margin: 0; }
+.pen-row .fee.xamt .money { width: 100%; }
+.pen-row .fee.xamt input { font-size: 16px; text-align: right; }
+.draw-list .hint { font-size: 12.5px; }
+
+/* Slot machine reel (draw: penalty / person) */
+.slot { position: relative; height: 168px; overflow: hidden; border-radius: 18px; margin-top: 4px;
+  background: linear-gradient(#0d1119, #1d2533 30%, #232c3d 50%, #1d2533 70%, #0d1119);
+  border: 3px solid var(--gold); box-shadow: inset 0 0 0 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.25); }
+.slot::before, .slot::after { content: ''; position: absolute; left: 0; right: 0; height: 56px; z-index: 2; pointer-events: none; }
+.slot::before { top: 0; background: linear-gradient(rgba(8,10,16,.85), rgba(8,10,16,.25)); }
+.slot::after { bottom: 0; background: linear-gradient(rgba(8,10,16,.25), rgba(8,10,16,.85)); }
+.slot-strip { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+.slot-strip.blur { filter: blur(1.2px); }
+.slot-row { height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 34px; color: #f2ead8;
+  border-bottom: 1px solid rgba(214,180,110,.14); white-space: nowrap; overflow: hidden; }
+.slot-row b { font-size: 19px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; }
+.slot-row small { font-size: 13px; font-weight: 700; color: #d6b46e; flex: 0 0 auto; }
+.slot-mark { position: absolute; top: 50%; z-index: 3; width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; transform: translateY(-50%); }
+.slot-mark.l { left: 6px; border-left: 16px solid var(--gold); }
+.slot-mark.r { right: 6px; border-right: 16px solid var(--gold); }
+.draw-out { min-height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin-top: 10px; gap: 2px; }
+.draw-out b { font-size: 22px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+.draw-out small { font-size: 15px; font-weight: 700; color: var(--gold); }
+.draw-out small:empty { display: none; }
+.draw-out .draw-idle { color: var(--muted); font-size: 14.5px; }
+.draw-out.done b { color: var(--gold); animation: drawPop .35s ease-out; }
