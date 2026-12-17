@@ -58,7 +58,7 @@
       betNone: '아직 결과가 없어요. 점수를 입력하면 바로 계산돼요', betPool: '내기로 오간 돈', betShort: '내기', betRule: '내기', betLoser: '진 쪽',
       extraItem: '항목', extraWhoCol: '부담', extraSplitN: '{0}명 나눠서', pracIncl: '연습 {0}회 포함', modeMixed: '혼합 입력', currency: '금액 단위', curKRW: '원화', curUSD: '달러', curEUR: '유로', curJPY: '엔화', entryHint: '입력한 점수에 따라 아래 경기 결과가 바로 바뀌어요', teamShort: '{0}팀', editTeamName: '팀 이름 수정', editRecord: '수정', lockedHint: '지난 기록이에요. 수정 버튼을 눌러야 바꿀 수 있어요',
       lockedTap: '위의 수정 버튼을 눌러 주세요', periodAll: '전체', periodMonth: '이번 달', period3m: '3개월', periodYear: '올해',
-      noStatsPeriod: '이 기간에는 경기 기록이 없어요', appInfo: '앱 정보', appInfoSub: '볼링 상식 · 사용설명서 · 정책 · 라이선스', byPerson: '개인별', byTeam: '팀별', teamSettle: '팀별 정산', noTeam: '팀 없음', practice: '연습', firstPractice: '첫 경기는 연습',
+      noStatsPeriod: '이 기간에는 경기 기록이 없어요', appInfo: '앱 정보', byPerson: '개인별', byTeam: '팀별', teamSettle: '팀별 정산', noTeam: '팀 없음', practice: '연습', firstPractice: '첫 경기는 연습',
       statsTitle: '통계', noStats: '아직 경기 기록이 없어요', high: '최고', low: '최저', over200: '200점 이상', hdcpAvg: '핸디 포함 평균',
       exportXlsx: '엑셀', confirmXlsx: '{0} 기록을 엑셀 파일로 저장할까요?', xlsxSaved: '엑셀 파일을 저장했어요', xlsxGames: '게임 기록', xlsxDays: '날짜별 요약', xlsxMembers: '회원별 통계', xlsxColsGames: '날짜|요일|이름|팀|게임|점수|핸디|합계|연습|입력 방식', xlsxColsDays: '날짜|요일|이름|팀|게임 수|점수 합계|평균|핸디 합계|총점|최고점|순위', xlsxColsMembers: '이름|기본 핸디|참가 일수|게임 수|평균|최고|최저|200점 이상|핸디 포함 평균', xlsxYes: '예', xlsxFinal: '최종 점수', xlsxFrame: '프레임', sessionsN: '{0}회 출전', byGame: '게임별', byFinal: '날짜별', trendGames: '점수 추이', trendFinal: '평균 추이', lastGames: '최근 {0}게임', lastDays: '최근 {0}회',
       gameOrder: '게임 순서별 평균', highShort: '최고 {0}', gUnit: '게임', allGames: '게임 기록', game: '게임', score: '점수',
@@ -96,7 +96,7 @@
       confirmReload: '현재 정산 목록을 경기 기록 기준으로 다시 불러올까요?', loaded: '경기 기록을 불러왔어요',
       costEmpty: '기록에서 불러오거나 아래 멤버를 눌러 추가하세요.', addPerson: '멤버 추가',
       games: '게임', shoes: '신발', shoesIncl: '신발 포함', amount: '금액', people: '인원', totalGames: '총 게임', grandTotal: '총 금액',
-      settingsTitle: '설정', language: '언어', languageSub: '앱에 표시되는 언어', theme: '화면 모드', themeSub: '밝기 테마 선택',
+      settingsTitle: '설정', language: '언어', theme: '화면 모드',
       light: '라이트', dark: '다크', system: '시스템',
       data: '데이터 관리', dataNote: '모든 기록은 서버 없이 이 휴대폰에만 저장돼요. 휴대폰을 바꾸기 전에 백업 파일을 내보내 주세요.',
       exportData: '백업 파일 내보내기', saveBackup: '백업 저장', importData: '백업 파일 가져오기', resetData: '모든 데이터 삭제',
@@ -139,7 +139,7 @@
       betNone: 'No result yet. It updates as scores are entered', betPool: 'Moved by bets', betShort: 'Bet', betRule: 'Bet', betLoser: 'Lost',
       extraItem: 'Item', extraWhoCol: 'Paid by', extraSplitN: 'Split by {0}', pracIncl: 'incl. {0} practice', modeMixed: 'Mixed input', currency: 'Currency', curKRW: 'KRW ₩', curUSD: 'USD $', curEUR: 'EUR €', curJPY: 'JPY ¥', entryHint: 'Results below update as you enter scores', teamShort: '{0}', editTeamName: 'Rename team', editRecord: 'Edit', lockedHint: 'This is a past record — tap Edit to change it',
       lockedTap: 'Tap Edit above to change it', periodAll: 'All', periodMonth: 'This month', period3m: '3 months', periodYear: 'This year',
-      noStatsPeriod: 'No games in this period', appInfo: 'About', appInfoSub: 'Bowling basics · guide · policies · licenses', byPerson: 'Per person', byTeam: 'Per team', teamSettle: 'Per team', noTeam: 'No team', practice: 'Practice', firstPractice: '1st game is practice',
+      noStatsPeriod: 'No games in this period', appInfo: 'About', byPerson: 'Per person', byTeam: 'Per team', teamSettle: 'Per team', noTeam: 'No team', practice: 'Practice', firstPractice: '1st game is practice',
       statsTitle: 'Statistics', noStats: 'No games recorded yet', high: 'High', low: 'Low', over200: '200+ games', hdcpAvg: 'Avg with HDCP',
       exportXlsx: 'Excel', confirmXlsx: 'Save the records for {0} as an Excel file?', xlsxSaved: 'Excel file saved', xlsxGames: 'Games', xlsxDays: 'By date', xlsxMembers: 'By member', xlsxColsGames: 'Date|Day|Name|Team|Game|Score|HDCP|Total|Practice|Input', xlsxColsDays: 'Date|Day|Name|Team|Games|Scratch|Average|HDCP total|Total|High|Rank', xlsxColsMembers: 'Name|HDCP|Days|Games|Average|High|Low|200+|Avg incl. HDCP', xlsxYes: 'Yes', xlsxFinal: 'Final', xlsxFrame: 'Frame', sessionsN: '{0} sessions', byGame: 'By game', byFinal: 'By date', trendGames: 'Score trend', trendFinal: 'Average trend', lastGames: 'Last {0} games', lastDays: 'Last {0} days',
       gameOrder: 'Average by game order', highShort: 'High {0}', gUnit: 'g', allGames: 'Game log', game: 'Game', score: 'Score',
@@ -177,7 +177,7 @@
       confirmReload: 'Reload the list from this date\'s scores?', loaded: 'Loaded from scores',
       costEmpty: 'Load from scores, or tap a member below to add.', addPerson: 'Add member',
       games: 'Games', shoes: 'Shoes', shoesIncl: 'Shoes', amount: 'Amount', people: 'People', totalGames: 'Games', grandTotal: 'Total',
-      settingsTitle: 'Settings', language: 'Language', languageSub: 'Display language', theme: 'Appearance', themeSub: 'Brightness theme',
+      settingsTitle: 'Settings', language: 'Language', theme: 'Appearance',
       light: 'Light', dark: 'Dark', system: 'System',
       data: 'Data', dataNote: 'All records stay on this phone only — there is no server. Export a backup before switching phones.',
       exportData: 'Export backup', saveBackup: 'Save backup', importData: 'Import backup', resetData: 'Erase all data',
@@ -1863,14 +1863,14 @@
     const L = lang(), th = db.settings.theme;
     return `<div class="page-h"><div><div class="eyebrow">Settings</div><h2 class="display">${t('settingsTitle')}</h2></div></div>
       <div class="card">
-        <div class="set-row"><span class="set-ic">${ic('globe')}</span><div><b>${t('language')}</b><small>${t('languageSub')}</small></div></div>
+        <div class="set-row"><span class="set-ic">${ic('globe')}</span><div><b>${t('language')}</b></div></div>
         <div class="seg">
           <button class="${L === 'ko' ? 'on' : ''}" data-act="lang" data-v="ko">한국어</button>
           <button class="${L === 'en' ? 'on' : ''}" data-act="lang" data-v="en">English</button>
         </div>
       </div>
       <div class="card">
-        <div class="set-row"><span class="set-ic">${ic(th === 'dark' ? 'moon' : th === 'light' ? 'sun' : 'auto')}</span><div><b>${t('theme')}</b><small>${t('themeSub')}</small></div></div>
+        <div class="set-row"><span class="set-ic">${ic(th === 'dark' ? 'moon' : th === 'light' ? 'sun' : 'auto')}</span><div><b>${t('theme')}</b></div></div>
         <div class="seg">
           <button class="${th === 'light' ? 'on' : ''}" data-act="theme" data-v="light">${ic('sun')}${t('light')}</button>
           <button class="${th === 'dark' ? 'on' : ''}" data-act="theme" data-v="dark">${ic('moon')}${t('dark')}</button>
@@ -1887,7 +1887,7 @@
         </div>
       </div>
       <div class="card">
-        <div class="set-row"><span class="set-ic">${ic('info')}</span><div><b>${t('appInfo')}</b><small>${t('appInfoSub')}</small></div></div>
+        <div class="set-row"><span class="set-ic">${ic('info')}</span><div><b>${t('appInfo')}</b></div></div>
         <div class="link-list">${[['bowling', 'pin'], ['guide', 'book'], ['privacy', 'shield'], ['terms', 'fileText'], ['oss', 'code']].map(([k, i]) =>
           `<button class="link-item" data-act="doc" data-k="${k}">${ic(i)}<span>${docOf(k).title}</span>${ic('right')}</button>`).join('')}</div>
       </div>
