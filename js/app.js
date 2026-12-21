@@ -1898,7 +1898,7 @@
   }
 
   /* ───────── Documents (guide, policies) ───────── */
-  const APP_VERSION = '1.0.12'; // the Play Store app version: tools/make-cap.mjs reads it as the app's versionName
+  const APP_VERSION = '1.0.13'; // the Play Store app version: tools/make-cap.mjs reads it as the app's versionName
   const docOf = (k) => (window.BB_DOCS[lang()] || window.BB_DOCS.ko)[k];
   function showDoc(k) {
     const d = docOf(k), m = $('#modal');
