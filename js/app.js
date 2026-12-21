@@ -206,6 +206,9 @@
   // Everything read from storage or an imported backup is untrusted: rebuild it field by field, keeping only
   // well-formed ids, dates, numbers and strings, so nothing unexpected can reach the HTML templates.
   const ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
+  // Ids become object keys (game entries, the backup merge's id map), so names every object already has
+  // (__proto__, constructor, toString…) are refused: a crafted backup could otherwise change Object.prototype.
+  const isId = (v) => typeof v === 'string' && ID_RE.test(v) && !(v in Object.prototype);
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
   const clampInt = (v, lo, hi, dflt = 0) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt; };
@@ -221,7 +224,7 @@
   const INFO_MAX = { center: 30, lane: 12, oil: 30, note: 200 };
   function cleanSession(date, x) {
     const teamCount = clampInt(x.teamCount, 2, 4, 2);
-    const players = (Array.isArray(x.players) ? x.players : []).filter((q) => isObj(q) && ID_RE.test(q.id))
+    const players = (Array.isArray(x.players) ? x.players : []).filter((q) => isObj(q) && isId(q.id))
       .map((q) => ({ id: q.id, name: str(q.name, 40), hdcp: clampInt(q.hdcp, 0, HDCP_MAX), team: clampInt(q.team, 0, teamCount - 1) }));
     // Day notes: bowling centre, lanes, oil pattern, free memo (each optional)
     const info = {};
@@ -229,7 +232,7 @@
     const games = (Array.isArray(x.games) ? x.games : []).slice(0, 50).filter(isObj).map((g) => {
       const ent = {};
       entries(g.entries).forEach(([id, e]) => {
-        if (!ID_RE.test(id) || !isObj(e)) return;
+        if (!isId(id) || !isObj(e)) return;
         const score = e.score === null || e.score === undefined || e.score === '' ? null : clampInt(e.score, 0, 300, null);
         const rolls = (Array.isArray(e.rolls) ? e.rolls : []).slice(0, 21).map((r) => clampInt(r, 0, 10));
         ent[id] = { score, rolls };
@@ -251,12 +254,12 @@
   function cleanCost(date, x) {
     return {
       date, gameFee: capMoney(x.gameFee, 'fee'), shoeFee: capMoney(x.shoeFee, 'fee'),
-      rows: (Array.isArray(x.rows) ? x.rows : []).filter((r) => isObj(r) && ID_RE.test(r.id))
+      rows: (Array.isArray(x.rows) ? x.rows : []).filter((r) => isObj(r) && isId(r.id))
         .map((r) => ({ id: r.id, name: str(r.name, 40), on: r.on !== false, games: clampInt(r.games, 0, 99), shoes: !!r.shoes, ...(r.paid === true ? { paid: true } : {}) })),
-      extras: (Array.isArray(x.extras) ? x.extras : []).slice(0, 30).filter((e) => isObj(e) && ID_RE.test(e.id))
+      extras: (Array.isArray(x.extras) ? x.extras : []).slice(0, 30).filter((e) => isObj(e) && isId(e.id))
         .map((e) => ({ id: e.id, label: str(e.label, 20), amount: capMoney(e.amount, 'extra'), mode: e.mode === 'one' ? 'one' : 'split',
-          who: (Array.isArray(e.who) ? e.who : []).filter((id) => typeof id === 'string' && ID_RE.test(id)).slice(0, 60) })),
-      ...(Array.isArray(x.bets) && x.bets.length ? { bets: x.bets.slice(0, 10).filter((b) => isObj(b) && ID_RE.test(b.id))
+          who: (Array.isArray(e.who) ? e.who : []).filter((id) => typeof id === 'string' && isId(id)).slice(0, 60) })),
+      ...(Array.isArray(x.bets) && x.bets.length ? { bets: x.bets.slice(0, 10).filter((b) => isObj(b) && isId(b.id))
         .map((b) => ({ id: b.id, kind: b.kind === 'team' ? 'team' : 'low', basis: b.basis === 'day' ? 'day' : 'game', amount: capMoney(b.amount, 'fee'),
           hdcp: b.hdcp !== false, to: b.to === 'others' ? 'others' : 'pool', ...(b.what === 'fees' ? { what: 'fees' } : {}), ...(b.shoes === true ? { shoes: true } : {}) })) } : {}),
     };
@@ -269,7 +272,7 @@
     entries(d.sessions).forEach(([k, x]) => { if (DATE_RE.test(k) && isObj(x)) sessions[k] = cleanSession(k, x); });
     entries(d.costs).forEach(([k, x]) => { if (DATE_RE.test(k) && isObj(x)) costs[k] = cleanCost(k, x); });
     return {
-      members: (Array.isArray(d.members) ? d.members : []).filter((m) => isObj(m) && ID_RE.test(m.id) && str(m.name, 40))
+      members: (Array.isArray(d.members) ? d.members : []).filter((m) => isObj(m) && isId(m.id) && str(m.name, 40))
         .map((m) => ({ id: m.id, name: str(m.name, 40), handicap: clampInt(m.handicap, 0, HDCP_MAX) })),
       sessions, costs,
       settings: { lang: ['ko', 'en'].includes(st.lang) ? st.lang : ko ? 'ko' : 'en', theme: ['light', 'dark', 'system'].includes(st.theme) ? st.theme : 'system',
@@ -279,7 +282,7 @@
         ...(isObj(st.hdcpCalc) ? { hdcpCalc: { base: clampInt(st.hdcpCalc.base, 0, 300, 200), pct: clampInt(st.hdcpCalc.pct, 0, 100, 80), games: clampInt(st.hdcpCalc.games, 1, 200, 20) } } : {}) },
       feeDefaults: { gameFee: Math.min(MONEY_MAX.fee, money(fee.gameFee, 3000)), shoeFee: Math.min(MONEY_MAX.fee, money(fee.shoeFee, 1500)) },
       // Penalty list for the draw (only once the user edits it; otherwise the built-in list is shown)
-      ...(Array.isArray(d.penalties) ? { penalties: d.penalties.slice(0, 20).filter((p) => isObj(p) && ID_RE.test(p.id))
+      ...(Array.isArray(d.penalties) ? { penalties: d.penalties.slice(0, 20).filter((p) => isObj(p) && isId(p.id))
         .map((p) => ({ id: p.id, label: str(p.label, 20), amount: capMoney(p.amount, 'extra') })) } : {}),
     };
   }
