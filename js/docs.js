@@ -2,6 +2,7 @@
    Shared by the app (Settings) and the public privacy.html page. */
 window.BB_DOCS = (() => {
   const UPDATED = '2026-10-30';
+  const PRIVACY_UPDATED = '2026-12-23';
   const REPO = 'https://github.com/sedapa2010-K/best-bowling';
   const ISSUES = REPO + '/issues';
   const OFL = 'https://openfontlicense.org';
@@ -175,17 +176,29 @@ window.BB_DOCS = (() => {
       privacy: {
         title: '개인정보처리방침',
         html: `
-<p class="doc-date">시행일: ${UPDATED}</p>
-<p>볼링비서(이하 "앱")는 이용자의 개인정보를 소중히 여기며, 개인정보를 수집하지 않는 것을 원칙으로 합니다.</p>
+<p class="doc-date">시행일: ${PRIVACY_UPDATED}</p>
+<p>볼링비서(이하 "앱")는 이용자의 개인정보를 소중히 여깁니다. 이용자가 입력한 기록은 기기에만 저장되며, Android 앱(1.0.14 이상)에서는 광고 표시를 위해 Google이 일부 기기 정보를 처리합니다.</p>
 
 <h3>1. 수집하는 개인정보</h3>
-<p>앱은 이용자의 개인정보를 <b>수집하지 않으며</b>, 회원가입이나 로그인 기능이 없습니다.</p>
+<p>회원가입이나 로그인 기능이 없으며, 개발자는 이용자의 이름, 연락처, 입력한 기록을 <b>수집하지 않습니다</b>. 다만 Android 앱은 Google AdMob 광고를 표시하며, 이 과정에서 Google이 다음 정보를 자동으로 수집합니다.</p>
+<ul>
+  <li>광고 ID 등 기기 식별자</li>
+  <li>IP 주소 (대략적인 위치를 추정하는 데 쓰일 수 있음)</li>
+  <li>광고 조회·클릭 등 앱 상호작용 정보</li>
+  <li>앱 실행 속도, 오류 등 진단 정보</li>
+</ul>
+<p>이 정보는 광고 제공, 광고 성과 분석, 부정 클릭 방지에 사용됩니다. 웹 버전에는 광고가 없습니다.</p>
 
 <h3>2. 이용자가 입력하는 정보의 저장</h3>
 <p>이용자가 직접 입력하는 멤버 이름, 핸디, 볼링 점수, 팀 정보, 정산 금액 등은 <b>이용자 기기의 브라우저 저장소에만</b> 저장됩니다. 이 정보는 개발자나 다른 서버로 전송되지 않으며, 개발자는 이 정보에 접근할 수 없습니다.</p>
 
 <h3>3. 개인정보의 제3자 제공 및 처리 위탁</h3>
-<p>앱은 개인정보를 수집하지 않으므로 제3자에게 제공하거나 처리를 위탁하지 않습니다. 광고, 분석(애널리틱스), 추적 도구를 사용하지 않습니다.</p>
+<p>위 광고 관련 정보는 Google과 Google의 광고 파트너가 처리합니다. 멤버 이름, 점수, 정산 금액 등 이용자가 입력한 기록은 광고에 사용되거나 제공되지 않습니다. 광고 외에 별도의 분석(애널리틱스) 도구는 사용하지 않습니다.</p>
+<ul>
+  <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google이 파트너 앱에서 정보를 사용하는 방법</a></li>
+  <li>맞춤 광고를 원하지 않으면 휴대폰의 <b>설정 → Google → 광고</b>에서 광고 ID를 삭제할 수 있습니다. (메뉴 이름은 기기마다 다를 수 있습니다.)</li>
+  <li>유럽 등 동의가 필요한 지역에서는 광고 표시 전에 동의를 받으며, 앱의 <b>설정 → 광고 개인정보 설정</b>에서 언제든지 바꿀 수 있습니다.</li>
+</ul>
 
 <h3>4. 외부 서비스</h3>
 <ul>
@@ -197,10 +210,10 @@ window.BB_DOCS = (() => {
 <p>앱은 카메라, 위치, 연락처, 마이크 등 기기 권한을 사용하지 않습니다. 이미지 공유는 이용자가 직접 선택한 앱으로만 전달됩니다.</p>
 
 <h3>6. 정보의 보관 및 삭제</h3>
-<p>저장된 정보는 이용자가 삭제할 때까지 기기에 남아 있습니다. <b>설정 → 모든 데이터 삭제</b>, 앱 삭제, 또는 브라우저의 사이트 데이터 삭제로 언제든지 모든 정보를 지울 수 있습니다.</p>
+<p>저장된 정보는 이용자가 삭제할 때까지 기기에 남아 있습니다. Google이 광고를 위해 처리한 정보는 Google의 개인정보처리방침에 따라 보관됩니다. <b>설정 → 모든 데이터 삭제</b>, 앱 삭제, 또는 브라우저의 사이트 데이터 삭제로 언제든지 모든 정보를 지울 수 있습니다.</p>
 
 <h3>7. 아동의 개인정보</h3>
-<p>앱은 어떤 연령의 이용자로부터도 개인정보를 수집하지 않습니다.</p>
+<p>앱은 만 18세 이상을 대상으로 하며, 아동을 대상으로 하지 않습니다. 개발자는 아동의 개인정보를 알면서 수집하지 않습니다.</p>
 
 <h3>8. 방침의 변경</h3>
 <p>이 방침이 변경되면 앱과 이 페이지를 통해 시행일과 함께 알려드립니다.</p>
@@ -414,17 +427,29 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       privacy: {
         title: 'Privacy Policy',
         html: `
-<p class="doc-date">Effective: ${UPDATED}</p>
-<p>Bowling Secretary ("the app") respects your privacy and is designed not to collect personal information.</p>
+<p class="doc-date">Effective: ${PRIVACY_UPDATED}</p>
+<p>Bowling Secretary ("the app") respects your privacy. The records you enter stay on your device. In the Android app (1.0.14 and later), Google processes some device data to show ads.</p>
 
 <h3>1. Information we collect</h3>
-<p>The app <b>does not collect</b> any personal information. There is no sign-up or login.</p>
+<p>There is no sign-up or login, and the developer <b>does not collect</b> your name, contact details or the records you enter. The Android app shows Google AdMob ads, and Google automatically collects the following to do so:</p>
+<ul>
+  <li>Device identifiers such as the advertising ID</li>
+  <li>IP address (which may be used to estimate your approximate location)</li>
+  <li>App interactions such as ad views and clicks</li>
+  <li>Diagnostics such as launch time and errors</li>
+</ul>
+<p>This data is used to serve ads, measure their performance and prevent invalid clicks. The web version has no ads.</p>
 
 <h3>2. Data you enter</h3>
 <p>Member names, handicaps, bowling scores, team details and settlement amounts you enter are stored <b>only in your device's browser storage</b>. This data is never sent to the developer or any server, and the developer cannot access it.</p>
 
 <h3>3. Sharing with third parties</h3>
-<p>Because the app collects no personal information, nothing is shared with or processed by third parties. The app uses no advertising, analytics or tracking tools.</p>
+<p>The ad data above is processed by Google and its advertising partners. The records you enter, such as member names, scores and settlement amounts, are never used for ads or shared. Apart from ads, the app uses no separate analytics tools.</p>
+<ul>
+  <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from partner apps</a></li>
+  <li>If you don't want personalized ads, you can delete your advertising ID in your phone's <b>Settings → Google → Ads</b> (menu names vary by device).</li>
+  <li>Where consent is required, such as in Europe, the app asks before showing ads, and you can change your choice at any time in <b>Settings → Ad privacy settings</b>.</li>
+</ul>
 
 <h3>4. External services</h3>
 <ul>
@@ -436,10 +461,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <p>The app does not use the camera, location, contacts, microphone or other device permissions. Shared images go only to the app you choose.</p>
 
 <h3>6. Retention and deletion</h3>
-<p>Data stays on your device until you delete it. You can erase everything at any time with <b>Settings → Erase all data</b>, by uninstalling the app, or by clearing the site's browser data.</p>
+<p>Data stays on your device until you delete it. Data Google processes for ads is kept under Google's privacy policy. You can erase everything at any time with <b>Settings → Erase all data</b>, by uninstalling the app, or by clearing the site's browser data.</p>
 
 <h3>7. Children</h3>
-<p>The app does not collect personal information from users of any age.</p>
+<p>The app is intended for adults aged 18 and over and is not directed at children. The developer does not knowingly collect children's personal information.</p>
 
 <h3>8. Changes</h3>
 <p>If this policy changes, the new version and effective date will be posted in the app and on this page.</p>

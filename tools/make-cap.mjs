@@ -20,6 +20,10 @@ const CAP = 'C:/Users/leejj/bbtools/cap';
 const TWA_RES = 'C:/Users/leejj/bbtools/twa/app/src/main/res';
 const PKG = 'io.github.sedapa2010k.bestbowling';
 const SDK = 'C:/Users/leejj/bbtools/android-sdk';
+// AdMob ids (public: they ship in every APK). Debug builds use Google's test unit instead (AdBanner.java).
+const ADMOB_APP = 'ca-app-pub-7168641238794119~3778141946';
+const ADMOB_BANNER = 'ca-app-pub-7168641238794119/8148631797';
+const ADS_DEPS = ['com.google.android.gms:play-services-ads:25.6.0', 'com.google.android.ump:user-messaging-platform:4.0.0'];
 
 const code = Number(process.argv[2]);
 if (!Number.isInteger(code) || code < 1) throw new Error('usage: node tools/make-cap.mjs <versionCode>');
@@ -74,6 +78,8 @@ fs.cpSync(path.join(root, 'tools/cap/res'), res, { recursive: true });
 // shortcut_legacy_background.xml from the TWA project uses this colour
 write(path.join(res, 'values/twa_colors.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="shortcut_background">#F5F5F5</color>\n</resources>\n');
 
+write(path.join(res, 'values/admob.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="admob_banner_id" translatable="false">${ADMOB_BANNER}</string>\n</resources>\n`);
+
 const mf = path.join(main, 'AndroidManifest.xml');
 let m = fs.readFileSync(mf, 'utf8');
 m = m.replace(/\s*android:roundIcon="[^"]*"/, '')
@@ -85,6 +91,9 @@ if (!m.includes('android.app.shortcuts')) {
   m = m.replace(/(<category android:name="android.intent.category.LAUNCHER" \/>\s*<\/intent-filter>)/,
     '$1\n\n            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />');
 }
+m = m.replace(/\s*<meta-data\s+android:name="com\.google\.android\.gms\.ads\.APPLICATION_ID"[^>]*\/>/, '')
+  .replace(/\s*<\/application>/, `\n\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${ADMOB_APP}" />\n    </application>`);
+if (!m.includes(ADMOB_APP)) throw new Error('AndroidManifest.xml: AdMob id not added');
 if (!m.includes('android.app.shortcuts') || !m.includes('allowBackup="false"')) throw new Error('AndroidManifest.xml patch failed');
 fs.writeFileSync(mf, m);
 
@@ -93,6 +102,16 @@ fs.copyFileSync(path.join(root, 'tools/cap/sign.ps1'), path.join(CAP, 'sign.ps1'
 const gradle = path.join(android, 'app/build.gradle');
 let g = fs.readFileSync(gradle, 'utf8');
 g = g.replace(/versionCode \d+/, `versionCode ${code}`).replace(/versionName "[^"]*"/, `versionName "${name}"`);
+for (const dep of ADS_DEPS) {
+  const id = dep.slice(0, dep.lastIndexOf(':'));
+  g = g.split('\n').filter((l) => !l.includes(id + ':')).join('\n').replace(/\ndependencies \{/, `\ndependencies {\n    implementation "${dep}"`);
+}
+// The debug build installs next to the Play Store app, under its own name, and shows only test ads
+if (!g.includes('applicationIdSuffix')) g = g.replace(/buildTypes \{/, "buildTypes {\n        debug {\n            applicationIdSuffix '.test'\n        }");
+if (!ADS_DEPS.every((d) => g.includes(d)) || !g.includes('applicationIdSuffix')) throw new Error('build.gradle patch failed');
 fs.writeFileSync(gradle, g);
+for (const [dir, label] of [['values', 'Bowling TEST'], ['values-ko', '볼링비서 테스트']]) {
+  write(path.join(android, 'app/src/debug/res', dir, 'strings.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">${label}</string>\n    <string name="title_activity_main">${label}</string>\n</resources>\n`);
+}
 
 console.log(`Capacitor project ready: ${android} (version ${name}, code ${code})`);

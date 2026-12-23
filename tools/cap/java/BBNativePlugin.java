@@ -28,7 +28,8 @@ import java.io.OutputStream;
 
 /**
  * Bridge between the web app (js/app.js, window.Capacitor.Plugins.BBNative) and Android:
- * saving files to Downloads, the share sheet, the back button, leaving the app and launcher shortcuts.
+ * saving files to Downloads, the share sheet, the back button, leaving the app, launcher shortcuts
+ * and the ad banner (AdBanner).
  * A WebView cannot download (<a download>) or share files (navigator.share) the way Chrome can, so the
  * web app hands the file over as base64 instead.
  */
@@ -87,6 +88,28 @@ public class BBNativePlugin extends Plugin {
     public void exitApp(PluginCall call) {
         call.resolve();
         getActivity().finish();
+    }
+
+    private AdBanner ads() { return ((MainActivity) getActivity()).ads(); }
+
+    /** Shows or hides the ad banner. The first call with on = true asks for consent where needed and starts ads. */
+    @PluginMethod
+    public void adBanner(PluginCall call) {
+        boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        getActivity().runOnUiThread(() -> {
+            ads().setWanted(on, () -> {
+                JSObject r = new JSObject();
+                r.put("needed", ads().privacyOptionsRequired());
+                notifyListeners("adPrivacy", r, true);
+            });
+            call.resolve();
+        });
+    }
+
+    /** Google's form for changing the ad consent choice (needed only where the law asks for it, e.g. Europe). */
+    @PluginMethod
+    public void adPrivacy(PluginCall call) {
+        getActivity().runOnUiThread(() -> ads().showPrivacyOptions(call::resolve));
     }
 
     /** Saves to Download/BowlingSecretary (Android 10+, no permission needed). Returns { folder, name }. */

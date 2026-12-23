@@ -98,6 +98,7 @@
       games: '게임', shoes: '신발', shoesIncl: '신발 포함', amount: '금액', people: '인원', totalGames: '총 게임', grandTotal: '총 금액',
       settingsTitle: '설정', language: '언어', theme: '화면 모드',
       light: '라이트', dark: '다크', system: '시스템',
+      adPrivacy: '광고 개인정보 설정',
       data: '데이터 관리', dataNote: '모든 기록은 서버 없이 이 휴대폰에만 저장돼요. 휴대폰을 바꾸기 전에 백업 파일을 내보내 주세요.',
       exportData: '백업 파일 내보내기', saveBackup: '백업 저장', importData: '백업 파일 가져오기', resetData: '모든 데이터 삭제',
       imported: '백업을 불러왔어요', badFile: '올바른 백업 파일이 아니에요',
@@ -179,6 +180,7 @@
       games: 'Games', shoes: 'Shoes', shoesIncl: 'Shoes', amount: 'Amount', people: 'People', totalGames: 'Games', grandTotal: 'Total',
       settingsTitle: 'Settings', language: 'Language', theme: 'Appearance',
       light: 'Light', dark: 'Dark', system: 'System',
+      adPrivacy: 'Ad privacy settings',
       data: 'Data', dataNote: 'All records stay on this phone only — there is no server. Export a backup before switching phones.',
       exportData: 'Export backup', saveBackup: 'Save backup', importData: 'Import backup', resetData: 'Erase all data',
       imported: 'Backup imported', badFile: 'Not a valid backup file',
@@ -1007,13 +1009,24 @@
     if (badges) badges.innerHTML = dayBadgesHTML(s);
   }
 
+  /* ───────── Ad banner (Android app only) ───────── */
+  // The banner is a native strip under the WebView (tools/cap/java/AdBanner.java). It starts after the launch screen
+  // and makes way for the frame keypad; the phone's own keyboard is handled in the app.
+  let adsReady = false, adOn = false;
+  function syncAd() {
+    const on = adsReady && !document.body.classList.contains('kp-open');
+    if (!NATIVE || on === adOn) return;
+    adOn = on;
+    native('adBanner', { on }).catch(() => {});
+  }
+
   /* ───────── Frame keypad ───────── */
   function renderKeypad() {
     const el = $('#keypad');
     const s = sess(), g = curGame(s);
     const p = ui.kp && s.players.find((x) => x.id === ui.kp.pid);
     if (ui.tab !== 'record' || !p || g.mode !== 'frame') {
-      ui.kp = null; el.hidden = true; document.body.classList.remove('kp-open');
+      ui.kp = null; el.hidden = true; document.body.classList.remove('kp-open'); syncAd();
       return;
     }
     const rolls = rollsOf(g, p.id), st = frameState(rolls);
@@ -1033,7 +1046,7 @@
         <button class="go" data-act="kp" data-v="close">${ic('check')}${t('done')}</button>
       </div>`;
     el.hidden = false;
-    document.body.classList.add('kp-open');
+    document.body.classList.add('kp-open'); syncAd();
     if (ui.kpScroll) {
       ui.kpScroll = false;
       const blk = $('.fblock.active');
@@ -1892,13 +1905,13 @@
       <div class="card">
         <div class="set-row"><span class="set-ic">${ic('info')}</span><div><b>${t('appInfo')}</b></div></div>
         <div class="link-list">${[['bowling', 'pin'], ['guide', 'book'], ['privacy', 'shield'], ['terms', 'fileText'], ['oss', 'code']].map(([k, i]) =>
-          `<button class="link-item" data-act="doc" data-k="${k}">${ic(i)}<span>${docOf(k).title}</span>${ic('right')}</button>`).join('')}</div>
+          `<button class="link-item" data-act="doc" data-k="${k}">${ic(i)}<span>${docOf(k).title}</span>${ic('right')}</button>`).join('')}${ui.adPrivacy ? `<button class="link-item" data-act="adPrivacy">${ic('shield')}<span>${t('adPrivacy')}</span>${ic('right')}</button>` : ''}</div>
       </div>
       <div class="about"><img src="icons/icon.svg" alt=""><h2 class="${lang() === 'ko' ? 'ko' : ''}">${brandHTML()}</h2><p>VERSION ${APP_VERSION}</p></div>`;
   }
 
   /* ───────── Documents (guide, policies) ───────── */
-  const APP_VERSION = '1.0.13'; // the Play Store app version: tools/make-cap.mjs reads it as the app's versionName
+  const APP_VERSION = '1.0.14'; // the Play Store app version: tools/make-cap.mjs reads it as the app's versionName
   const docOf = (k) => (window.BB_DOCS[lang()] || window.BB_DOCS.ko)[k];
   function showDoc(k) {
     const d = docOf(k), m = $('#modal');
@@ -3111,6 +3124,7 @@
   }
 
   const actions = {
+    adPrivacy() { native('adPrivacy').catch(() => {}); },
     tab(el) { ui.tab = el.dataset.tab; ui.kp = null; ui.editId = null; render(); window.scrollTo(0, 0); },
     roster(el) { ui.roster = { date: ui.date, open: el.dataset.v === '1' }; render(); },
     statFold(el) { const k = el.dataset.v; ui.statOpen[k] = !ui.statOpen[k]; render(); },
@@ -3556,10 +3570,12 @@
   if (NATIVE) { // launcher shortcuts: at launch, and while the app is already open
     native('launchTab').then((r) => openTab(r && r.tab)).catch(() => {});
     window.Capacitor.addListener('BBNative', 'tab', (r) => openTab(r && r.tab));
+    // Where the law gives a choice about ads (Europe), Settings gets a row to change it
+    window.Capacitor.addListener('BBNative', 'adPrivacy', (r) => { ui.adPrivacy = !!(r && r.needed); if (ui.tab === 'settings') render(); });
   } else if (!history.state || !history.state.bb) history.pushState({ bb: 1 }, '');
   const launch = $('#launch');
   if (launch) {
-    const closeLaunch = () => { launch.classList.add('hide'); setTimeout(() => launch.remove(), 400); };
+    const closeLaunch = () => { launch.classList.add('hide'); setTimeout(() => launch.remove(), 400); adsReady = true; syncAd(); };
     setTimeout(closeLaunch, 1000);
     launch.addEventListener('click', closeLaunch);
   }
