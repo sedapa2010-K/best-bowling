@@ -2,6 +2,8 @@
    Shared by the app (Settings) and the public privacy.html page. */
 window.BB_DOCS = (() => {
   const UPDATED = '2026-10-30';
+  // The Android app (see NATIVE in app.js) gets its own first section in the guide: nothing to install there
+  const APP = !!(window.Capacitor && window.androidBridge);
   const PRIVACY_UPDATED = '2026-12-23';
   const REPO = 'https://github.com/sedapa2010-K/best-bowling';
   const ISSUES = REPO + '/issues';
@@ -100,19 +102,27 @@ window.BB_DOCS = (() => {
       guide: {
         title: '사용설명서',
         html: `
-<h3>1. 설치하기</h3>
+${APP ? `<h3>1. 시작하기</h3>
+<ul>
+  <li>회원가입 없이 바로 쓸 수 있고, 인터넷이 없어도 기록할 수 있어요.</li>
+  <li><b>기록</b> 탭에서 멤버를 추가하고 점수를 입력하면 끝! 입력한 내용은 자동으로 저장돼요.</li>
+  <li>홈 화면의 앱 아이콘을 <b>길게 누르면</b> 기록·정산·통계로 바로 들어갈 수 있어요.</li>
+  <li>다른 휴대폰에서 쓰던 기록은 <b>설정 → 백업 파일 가져오기</b>로 옮겨 올 수 있어요.</li>
+  <li>화면 맨 아래에 광고가 나올 수 있어요. 키패드나 키보드를 쓰는 동안에는 숨겨져요.</li>
+</ul>` : `<h3>1. 설치하기</h3>
 <p>볼링비서는 휴대폰 홈 화면에 설치해서 앱처럼 쓰는 웹앱입니다.</p>
 <ul>
   <li><b>안드로이드(Chrome)</b>: 메뉴(⋮) → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b></li>
   <li><b>아이폰(Safari)</b>: 공유 버튼 → <b>홈 화면에 추가</b></li>
 </ul>
-<p>설치 후에는 인터넷 없이도 사용할 수 있어요.</p>
+<p>설치 후에는 인터넷 없이도 사용할 수 있어요.</p>`}
 
 <h3>2. 회원 등록 <small>회원 탭</small></h3>
 <ul>
   <li>이름과 기본 핸디(게임당 0~100)를 입력하고 <b>멤버 추가</b>를 누릅니다. 회원은 이름 순으로 정렬돼요.</li>
   <li>✏️ 버튼으로 이름·핸디를 수정하고, 🗑 버튼으로 삭제합니다. 삭제해도 지난 기록의 점수는 남아요.</li>
   <li>기록 탭의 참가 멤버 화면에서도 바로 새 멤버를 추가할 수 있어요.</li>
+  <li><b>핸디 자동 계산</b>: 기준 점수, 비율, 최근 게임 수를 정하면 최근 평균으로 핸디를 제안해요. 적용한 핸디는 앞으로 추가하는 참가자부터 쓰이고, 저장된 기록은 바뀌지 않아요.</li>
 </ul>
 
 <h3>3. 날짜 고르기</h3>
@@ -126,6 +136,7 @@ window.BB_DOCS = (() => {
 <ul>
   <li><b>참가 멤버</b>: 이름을 눌러 참가자를 고르고, 사람마다 그날의 <b>핸디</b>를 입력합니다. 핸디 칸이 비어 있으면 0이에요.</li>
   <li><b>개인전 / 팀전</b>: 팀전을 고르면 팀 수(2~4)를 정하고, 멤버 옆 A·B·C·D 버튼으로 팀을 옮겨요. 팀 이름 옆 ✏️ 버튼으로 팀 이름을 바꿀 수 있어요.</li>
+  <li><b>평균으로 팀 자동 편성</b>: 최근 평균과 핸디로 팀 합계가 비슷하게 나눠요. 다시 누르면 다른 조합을 보여줘요.</li>
   <li><b>첫 경기는 연습</b>: 점수 입력 카드 위쪽 버튼을 켜면 그날 1게임은 연습으로 표시되고 총점·평균·순위에서 빠져요.</li>
   <li><b>게임</b>: 기본으로 4게임이 준비돼 있고, <b>+</b> 버튼으로 더 추가할 수 있어요. 점수가 없는 뒤쪽 게임은 결과와 통계에 나오지 않아요.</li>
   <li><b>최종결과 입력</b>: 사람별로 게임 점수(0~300)만 입력합니다.</li>
@@ -135,8 +146,9 @@ window.BB_DOCS = (() => {
   <li><b>팀별 보기</b>: 팀전에서는 <b>전체 / A팀 / B팀…</b> 버튼으로 입력할 팀만 골라 볼 수 있어요.</li>
   <li><b>경기 결과</b>: 순위, 게임별 점수, 핸디 합계, 총점, 평균과 팀 결과(1위 팀에 왕관)가 자동으로 정리돼요. 제목 옆에 입력 방식(최종결과 / 프레임별 / 혼합)이 표시돼요.</li>
   <li><b>세로보기</b>: 경기 결과 오른쪽 위의 <b>세로보기</b>를 누르면 게임이 아래로, 사람이 옆으로 놓인 표로 바뀌어요. 사람은 적고 게임이 많을 때 보기 편해요. <b>가로보기</b>로 되돌릴 수 있고, 고른 방식은 기억돼요.</li>
+  <li><b>경기 메모</b>: 볼링장, 레인, 오일 패턴, 메모를 적어 둘 수 있어요. 볼링장을 적으면 통계 탭에서 볼링장별 평균을 볼 수 있어요.</li>
   <li><b>인증서 만들기</b>: 기록 화면 맨 아래 버튼으로 <b>퍼펙트게임 · 하이스코어 · 우승</b> 인증서를 만들어요. 대상자, 점수, 함께한 동료가 오늘 기록으로 채워지고(고칠 수 있어요), 볼링장 이름(인증서 맨 아래에 표시)과 우승 인증서의 대회명(제목에 표시)도 넣을 수 있어요(선택).  갤러리나 카메라로 사진을 두 장까지 넣을 수 있어요. 이미지로 저장하거나 공유하세요. 사진은 앱에 저장되지 않아요.</li>
-  <li><b>뽑기</b>: 인증서 버튼 옆 버튼으로 <b>벌칙</b>(룰렛), <b>사람</b>(한 명 뽑기), <b>순서</b>(투구 순서 섞기)를 뽑아요. 벌칙 받을 사람은 오늘 꼴찌가 먼저 골라져 있고, 벌칙 목록은 <b>편집</b>으로 고칠 수 있어요. 금액을 넣은 벌칙이 뽑히면 <b>정산 기타 금액에 추가</b>로 그 사람 부담 항목이 정산 탭에 들어가요.</li>
+  <li><b>뽑기</b>: 인증서 버튼 옆 버튼으로 <b>벌칙</b>(슬롯머신), <b>사람</b>(한 명 뽑기), <b>순서</b>(투구 순서 섞기)를 뽑아요. 벌칙 받을 사람은 오늘 꼴찌가 먼저 골라져 있고, 벌칙 목록은 <b>편집</b>으로 고칠 수 있어요. 금액을 넣은 벌칙이 뽑히면 <b>정산 기타 금액에 추가</b>로 그 사람 부담 항목이 정산 탭에 들어가요.</li>
   <li><b>뒤로 버튼</b>: 열린 창, 키패드, 달력을 차례로 닫고 기록 화면으로 돌아와요. 기록 화면에서 2초 안에 한 번 더 누르면 앱이 닫혀요.</li>
   <li><b>이미지 저장 / 공유하기</b>: 결과를 이미지로 저장하거나 카카오톡 등으로 바로 보낼 수 있어요.</li>
   <li><b>지난 기록 잠금</b>: 오늘 이전 날짜의 기록은 실수로 바뀌지 않게 잠겨 있고, 참가한 사람만 보여요. 고치려면 <b>수정</b> 버튼을 누르세요.</li>
@@ -159,7 +171,10 @@ window.BB_DOCS = (() => {
   <li>맨 위에서 <b>기간</b>(전체·이번 달·3개월·올해)을 고르고, 멤버 이름을 눌러 개인 통계를 봅니다.</li>
   <li><b>게임별</b>: 게임 점수 추이 그래프(점선은 평균), 게임 순서별 평균, 전체 게임 기록(10개가 넘으면 표 안에서 스크롤)</li>
   <li><b>날짜별</b>: 날짜별 평균 그래프와 날짜별 최종 점수표(날짜를 누르면 그날 기록으로 이동)</li>
-  <li>맨 아래 <b>전체 순위</b>는 평균 점수 기준이에요.</li>
+  <li>맨 아래 <b>멤버 순위</b>는 평균 점수 기준이에요.</li>
+  <li><b>프레임 분석</b>: 프레임별로 입력한 게임의 스트라이크, 스페어, 오픈, 클린 게임, 첫 구 평균, 스플릿을 보여줘요.</li>
+  <li><b>개인 기록 · 배지</b>: 최고점, 하루 최고 합계, 3게임 시리즈, 200점 이상 게임 같은 전체 기간 기록이에요.</li>
+  <li><b>출석</b>: 고른 기간의 모임 횟수, 멤버별 참석률, 최근 참석일을 볼 수 있어요.</li>
   <li>연습 게임은 통계에서 빠져요. 단, <b>게임 순서별 평균</b>에는 포함되고 “연습 n회 포함”으로 표시돼요.</li>
   <li><b>엑셀</b> 버튼(오른쪽 위)을 누르면 고른 기간의 기록이 엑셀 파일(.xlsx)로 저장돼요. <b>게임 기록</b>(게임마다 한 줄, 연습 게임은 ‘연습’ 칸에 표시), <b>날짜별 요약</b>, <b>회원별 통계</b> 세 개의 시트가 들어 있어 엑셀에서 필터·정렬·피벗을 바로 쓸 수 있어요.</li>
 </ul>
@@ -168,7 +183,9 @@ window.BB_DOCS = (() => {
 <ul>
   <li><b>언어</b>: 한국어 / English. 금액 단위를 따로 고르지 않았다면 한국어는 원화, 영어는 달러로 표시돼요.</li>
   <li><b>화면 모드</b>: 라이트 / 다크 / 시스템</li>
-  <li><b>백업 저장 / 백업 파일 가져오기</b>: 모든 기록은 이 휴대폰에만 저장돼요. 휴대폰을 바꾸거나 앱을 다시 설치하거나 브라우저 데이터를 지우기 전에 꼭 백업 파일을 저장해 주세요.</li>
+  <li><b>백업 저장 / 백업 파일 가져오기</b>: 모든 기록은 이 휴대폰에만 저장돼요. 휴대폰을 바꾸거나 ${APP ? '앱을' : '앱을 다시 설치하거나 브라우저 데이터를'} 지우기 전에 꼭 백업 파일을 저장해 주세요.${APP ? ' 파일은 휴대폰의 <b>다운로드 → BowlingSecretary</b> 폴더에 저장돼요.' : ''}</li>
+  <li><b>백업 알림</b>: 백업하지 않은 지난 기록이 4일치 이상 쌓이면 기록 화면에서 알려줘요. <b>나중에</b>를 누르면 일주일 뒤에 다시 알려줘요. 마지막 백업 날짜는 설정에서 볼 수 있어요.</li>
+  <li>백업 파일을 가져올 때 <b>합치기</b>는 지금 기록에 백업에만 있는 내용을 더하고, <b>덮어쓰기</b>는 지금 기록을 모두 백업 내용으로 바꿔요.</li>
   <li><b>모든 데이터 삭제</b>: 멤버와 기록을 모두 지웁니다. 되돌릴 수 없어요.</li>
   <li><b>앱 정보</b>: 볼링 상식, 이 사용설명서, 개인정보 처리방침, 이용약관, 오픈소스 라이선스를 볼 수 있어요.</li>
 </ul>`,
@@ -351,19 +368,27 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       guide: {
         title: 'User Guide',
         html: `
-<h3>1. Install</h3>
+${APP ? `<h3>1. Getting started</h3>
+<ul>
+  <li>No sign-up needed, and you can record scores without an internet connection.</li>
+  <li>Add members on the <b>Scores</b> tab and enter their scores. Everything is saved automatically.</li>
+  <li><b>Touch and hold</b> the app icon on your home screen to jump straight to Scores, Settle or Stats.</li>
+  <li>To bring records from another phone, use <b>Settings → Import backup</b>.</li>
+  <li>An ad may appear at the bottom of the screen. It hides while you use the keypad or keyboard.</li>
+</ul>` : `<h3>1. Install</h3>
 <p>Bowling Secretary is a web app you install on your home screen and use like a regular app.</p>
 <ul>
   <li><b>Android (Chrome)</b>: menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b></li>
   <li><b>iPhone (Safari)</b>: Share button → <b>Add to Home Screen</b></li>
 </ul>
-<p>Once installed, it works without an internet connection.</p>
+<p>Once installed, it works without an internet connection.</p>`}
 
 <h3>2. Members <small>Members tab</small></h3>
 <ul>
   <li>Enter a name and default handicap (0–100 per game), then tap <b>Add member</b>. Members are listed by name.</li>
   <li>Use ✏️ to edit and 🗑 to delete. Deleting a member keeps their past scores.</li>
   <li>You can also add a new member right from the Players card on the Scores tab.</li>
+  <li><b>Auto handicap</b>: set a base score, a percent and how many recent games to use, and the app suggests handicaps from recent averages. Applied handicaps are used for players added from then on; saved records don't change.</li>
 </ul>
 
 <h3>3. Picking a date</h3>
@@ -377,6 +402,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <ul>
   <li><b>Players</b>: tap names to select who played, and set each player's <b>handicap</b> for the day. An empty handicap box means 0.</li>
   <li><b>Singles / Teams</b>: in Teams, choose 2–4 teams and move players with the A·B·C·D buttons. Tap ✏️ next to a team name to rename it.</li>
+  <li><b>Balance teams by average</b>: splits players so team totals (recent average + handicap) come out even. Tap again for another mix.</li>
   <li><b>1st game is practice</b>: turn this on at the top of the score card to mark game 1 as practice and leave it out of totals, averages and rankings.</li>
   <li><b>Games</b>: 4 games are ready by default; tap <b>+</b> to add more. Empty games at the end don't show in results or stats.</li>
   <li><b>Final Score</b>: just type each player's game score (0–300).</li>
@@ -386,8 +412,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <li><b>Team filter</b>: in team matches, use <b>All / Team A / Team B…</b> to show only the team you're entering.</li>
   <li><b>Results</b>: rankings, per-game scores, handicap, totals, averages and team results (with a crown for the winning team) are summarized automatically. The title shows how scores were entered (final / by frame / mixed).</li>
   <li><b>Vertical view</b>: tap <b>Vertical</b> at the top right of Results to list games down the side and bowlers across the top, handy with few bowlers and many games. <b>Horizontal</b> switches back, and your choice is remembered.</li>
+  <li><b>Session notes</b>: keep the center, lanes, oil pattern and notes. With the center filled in, the Stats tab shows averages by center.</li>
   <li><b>Certificates</b>: the button at the bottom of Scores makes a <b>Perfect Game, High Score or Champion</b> certificate. The bowler, score and teammates are filled in from the day (you can change them), the bowling alley (shown at the bottom) and, for Champion, an event name (shown in the title) are optional, and you can add up to two photos from the gallery or the camera. Save or share it as an image; photos are not stored in the app.</li>
-  <li><b>Draw</b>: the button next to Certificates draws a <b>Penalty</b> (roulette), a <b>Person</b> or a bowling <b>Order</b>. Today's last place is picked first to get the penalty, and <b>Edit</b> changes the penalty list. When a penalty with an amount is drawn, <b>Add to settle extras</b> puts it on the Settle tab, paid by that person.</li>
+  <li><b>Draw</b>: the button next to Certificates draws a <b>Penalty</b> (slot machine), a <b>Person</b> or a bowling <b>Order</b>. Today's last place is picked first to get the penalty, and <b>Edit</b> changes the penalty list. When a penalty with an amount is drawn, <b>Add to settle extras</b> puts it on the Settle tab, paid by that person.</li>
   <li><b>Back button</b>: closes the open dialog, keypad or calendar first, then returns to Scores. On Scores, press it again within 2 seconds to leave the app.</li>
   <li><b>Save image / Share</b>: save the results as an image or send it straight to a messaging app.</li>
   <li><b>Locked past records</b>: records before today are locked so they can't change by accident, and only the players who played are shown. Tap <b>Edit</b> to change them.</li>
@@ -410,7 +437,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <li>Choose a <b>period</b> (All, This month, 3 months, This year) at the top, then tap a member's name.</li>
   <li><b>By game</b>: game score trend chart (dashed line = average), average by game order, and every game played (scrolls inside the table past 10 rows).</li>
   <li><b>By date</b>: average-by-date chart and final scores by date (tap a date to open that day).</li>
-  <li>The <b>Leaderboard</b> at the bottom ranks by average.</li>
+  <li>The <b>Member ranking</b> at the bottom ranks by average.</li>
+  <li><b>Frame analysis</b>: strikes, spares, opens, clean games, first-ball average and splits from games entered by frame.</li>
+  <li><b>Records &amp; badges</b>: all-time bests such as high game, best day total, 3-game series and 200+ games.</li>
+  <li><b>Attendance</b>: meetups in the chosen period, each member's attendance rate and when they last came.</li>
   <li>Practice games are left out of stats, except <b>average by game order</b>, which includes them and notes “incl. n practice”.</li>
   <li>Tap <b>Excel</b> (top right) to save the selected period as an Excel file (.xlsx) with three sheets: <b>Games</b> (one row per game; practice games are marked, not removed), <b>By date</b> and <b>By member</b>, ready for filters, sorting and pivot tables.</li>
 </ul>
@@ -419,7 +449,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <ul>
   <li><b>Language</b>: 한국어 / English. If you haven't picked a currency, amounts show in won in Korean and dollars in English.</li>
   <li><b>Appearance</b>: Light / Dark / System</li>
-  <li><b>Save backup / Import backup</b>: all records live only on this phone. Save a backup before switching phones, reinstalling the app or clearing browser data.</li>
+  <li><b>Save backup / Import backup</b>: all records live only on this phone. Save a backup before switching phones${APP ? ' or uninstalling the app. The file goes to the <b>Download → BowlingSecretary</b> folder on your phone.' : ', reinstalling the app or clearing browser data.'}</li>
+  <li><b>Backup reminder</b>: when 4 or more past days aren't backed up, the Scores tab reminds you. <b>Later</b> hides it for a week. Settings shows the date of your last backup.</li>
+  <li>When importing, <b>Merge</b> adds what is only in the backup to your records, and <b>Replace</b> swaps all current records for the backup.</li>
   <li><b>Erase all data</b>: deletes all members and records. This cannot be undone.</li>
   <li><b>About</b>: bowling basics, this guide, privacy policy, terms and open-source licenses.</li>
 </ul>`,

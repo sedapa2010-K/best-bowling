@@ -1009,6 +1009,7 @@ body.kp-open .toast { bottom: calc(340px + env(safe-area-inset-bottom)); }
 .move-card { border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); }
 .move-card p { line-height: 1.55; margin: 0 0 12px; }
 .move-card .small { font-size: 12.5px; margin: 14px 0 8px; }
+.move-card .small + .btns { margin-top: 12px; }
 .move-card .btn.block + .btn.block { margin-top: 8px; }
 .move-card a.btn { text-decoration: none; font-size: 13px; }
 .move-card .btns { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
@@ -1109,3 +1110,7 @@ body.kp-open .toast { bottom: calc(340px + env(safe-area-inset-bottom)); }
 .draw-out small:empty { display: none; }
 .draw-out .draw-idle { color: var(--muted); font-size: 14.5px; }
 .draw-out.done b { color: var(--gold); animation: drawPop .35s ease-out; }
+
+/* Settings: when the last backup was made */
+.bk-status { display: flex; align-items: flex-start; gap: 6px; margin: 8px 0 12px; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--gold); }
+.bk-status .ic { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; }

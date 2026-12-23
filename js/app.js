@@ -98,7 +98,8 @@
       games: '게임', shoes: '신발', shoesIncl: '신발 포함', amount: '금액', people: '인원', totalGames: '총 게임', grandTotal: '총 금액',
       settingsTitle: '설정', language: '언어', theme: '화면 모드',
       light: '라이트', dark: '다크', system: '시스템',
-      adPrivacy: '광고 개인정보 설정',
+      adPrivacy: '광고 개인정보 설정', bkTitle: '기록을 백업해 두세요', bkText: '백업하지 않은 기록이 {0}일치 있어요. 기록은 이 휴대폰에만 있어서 앱을 지우거나 휴대폰을 잃어버리면 되살릴 수 없어요.',
+      bkTip: '저장한 파일을 카카오톡 나에게 보내기나 드라이브에도 올려 두면 더 안전해요.', bkLast: '마지막 백업: {0}', bkNever: '아직 백업하지 않았어요', bkDirty: '그 뒤 바뀐 기록 {0}일치',
       data: '데이터 관리', dataNote: '모든 기록은 서버 없이 이 휴대폰에만 저장돼요. 휴대폰을 바꾸기 전에 백업 파일을 내보내 주세요.',
       exportData: '백업 파일 내보내기', saveBackup: '백업 저장', importData: '백업 파일 가져오기', resetData: '모든 데이터 삭제',
       imported: '백업을 불러왔어요', badFile: '올바른 백업 파일이 아니에요',
@@ -180,7 +181,8 @@
       games: 'Games', shoes: 'Shoes', shoesIncl: 'Shoes', amount: 'Amount', people: 'People', totalGames: 'Games', grandTotal: 'Total',
       settingsTitle: 'Settings', language: 'Language', theme: 'Appearance',
       light: 'Light', dark: 'Dark', system: 'System',
-      adPrivacy: 'Ad privacy settings',
+      adPrivacy: 'Ad privacy settings', bkTitle: 'Back up your records', bkText: 'Days not backed up yet: {0}. Records live only on this phone, so they are gone if you uninstall the app or lose the phone.',
+      bkTip: 'For extra safety, also keep a copy of the file in cloud storage or email.', bkLast: 'Last backup: {0}', bkNever: 'Not backed up yet', bkDirty: 'days changed since: {0}',
       data: 'Data', dataNote: 'All records stay on this phone only — there is no server. Export a backup before switching phones.',
       exportData: 'Export backup', saveBackup: 'Save backup', importData: 'Import backup', resetData: 'Erase all data',
       imported: 'Backup imported', badFile: 'Not a valid backup file',
@@ -947,9 +949,41 @@
       <button class="btn ghost block" data-act="welcomeSkip">${t('welcomeSkip')}</button></div>`;
   }
 
+  // Backup reminder: records live only on this device, so once BACKUP_DAYS past days are new or changed since the last
+  // backup file, the record tab asks for one (again BACKUP_SNOOZE after 나중에). The state is kept outside db, because
+  // it belongs to this device and must not travel inside backup files. Today is left out so the card can't appear
+  // while scores are being entered.
+  const BACKUP_KEY = 'bestbowling:backup', BACKUP_DAYS = 4, BACKUP_SNOOZE = 7 * 86400000;
+  function backupState() {
+    let x = null;
+    try { x = JSON.parse(localStorage.getItem(BACKUP_KEY)); } catch (e) { /* as if never backed up */ }
+    const ts = (v) => (Number.isFinite(v) && v > 0 && v <= Date.now() ? v : 0);
+    return { at: ts(x && x.at), later: ts(x && x.later) };
+  }
+  function setBackup(o) {
+    try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ ...backupState(), ...o })); } catch (e) { /* asks again */ }
+  }
+  function daysNotBackedUp() {
+    const { at } = backupState(), today = ymd(new Date());
+    return Object.values(db.sessions).filter((s) => hasRecord(s) && s.date < today && (!at || (s.updatedAt || 0) > at)).length;
+  }
+  function backupCardHTML() {
+    const { later } = backupState(), n = daysNotBackedUp();
+    if (n < BACKUP_DAYS || (later && Date.now() - later < BACKUP_SNOOZE)) return '';
+    return `<div class="card move-card"><div class="card-h"><h3>${ic('shield')}${t('bkTitle')}</h3></div>
+      <p class="muted">${t('bkText', n)}</p><p class="muted small">${t('bkTip')}</p>
+      <div class="btns"><button class="btn ghost" data-act="backupLater">${t('moveLater')}</button>
+        <button class="btn gold" data-act="export">${ic('download')}${t('saveBackup')}</button></div></div>`;
+  }
+  function backupStatus() {
+    const { at } = backupState(), n = daysNotBackedUp();
+    if (!at) return t('bkNever');
+    return t('bkLast', dateLong(ymd(new Date(at)))) + (n ? ` · ${t('bkDirty', n)}` : '');
+  }
+
   function renderRecord() {
     const s = sess();
-    let h = welcomeCardHTML() + moveCardHTML() + calendarHTML() + recentHTML();
+    let h = welcomeCardHTML() + (moveCardHTML() || backupCardHTML()) + calendarHTML() + recentHTML();
     h += `<section id="sess">
       <div class="sess-h"><div><div class="eyebrow">${t('selectedDate')}</div><h2 class="display">${dateLong(s.date)}</h2></div>
         <div class="sess-btns">${s.date !== ymd(new Date()) ? `<button class="btn sm ghost today-btn" data-act="goToday">${t('today')}</button>` : ''}${isLocked(s)
@@ -1896,6 +1930,7 @@
       <div class="card">
         <div class="set-row"><span class="set-ic">${ic('db')}</span><div><b>${t('data')}</b></div></div>
         <p class="hint">${t('dataNote')}</p>
+        <p class="bk-status">${ic('shield')}<span>${backupStatus()}</span></p>
         <div class="data-btns">
           <button class="btn ghost" data-act="export">${ic('download')}${t('saveBackup')}</button>
           <button class="btn ghost" data-act="import">${ic('upload')}${t('importData')}</button>
@@ -2408,19 +2443,21 @@
   });
   // Saves a file and toasts `done`. In the Android app (a Capacitor WebView, see NATIVE) a WebView can't download
   // with <a download>, so the file goes to Download/BowlingSecretary through the BBNative plugin; Android 9 and
-  // older (no Downloads access without a permission) get the share sheet instead.
+  // older (no Downloads access without a permission) get the share sheet instead. Resolves to false if nothing was saved.
   async function downloadBlob(blob, name, done) {
     if (NATIVE) {
       const args = { data: await blobBase64(blob), name, mime: blob.type || 'application/octet-stream' };
       try {
         const r = await native('saveFile', args);
         toast(t('savedTo', (r && r.name) || name));
+        return true;
       } catch (e) {
         if (e && e.code === 'OLD_ANDROID') {
-          try { await native('shareFile', { ...args, title: name }); } catch (_) { toast(t('saveFail')); }
-        } else toast(t('saveFail'));
+          try { await native('shareFile', { ...args, title: name }); return true; } catch (_) { /* reported below */ }
+        }
       }
-      return;
+      toast(t('saveFail'));
+      return false;
     }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -2428,6 +2465,7 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     if (done) toast(done);
+    return true;
   }
   async function exportImage(canvas, name, mode) {
     const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
@@ -2988,9 +3026,12 @@
   /* ───────── Backup ───────── */
   const backupText = () => JSON.stringify({ app: 'best-bowling', version: 1, exportedAt: new Date().toISOString(), data: db }, null, 2);
   const backupName = () => `best-bowling-backup-${ymd(new Date())}`;
-  function exportData() {
+  async function exportData() {
+    const at = Date.now(); // before the file is written, so a change made meanwhile still counts as not backed up
+    if (!(await downloadBlob(new Blob([backupText()], { type: 'application/json' }), `${backupName()}.json`, t('exported')))) return;
     setFlag(MOVE_KEY);
-    return downloadBlob(new Blob([backupText()], { type: 'application/json' }), `${backupName()}.json`, t('exported'));
+    setBackup({ at, later: 0 });
+    render();
   }
   const IMPORT_MAX = 5 * 1024 * 1024;
   async function importData(file) {
@@ -3007,6 +3048,7 @@
         toast(r.members || r.added || r.updated ? t('merged', r.members, r.added, r.updated) : t('mergedNone'));
       } else if (how === 'replace') {
         db = normalize(data);
+        setBackup({ at: Date.now(), later: 0 }); // what is here now is exactly what the file holds
         save(); applyTheme(); ui.draft = ui.cdraft = null; render();
         toast(t('imported'));
       }
@@ -3171,7 +3213,8 @@
     practice() { const s = sess(); s.firstPractice = !s.firstPractice; commit(s); render(); },
     statPeriod(el) { ui.statPeriod = el.dataset.v; render(); },
     exportXlsx() { exportXlsx(); },
-    async moveBackup() { await exportData(); render(); },
+    moveBackup: exportData,
+    backupLater() { setBackup({ later: Date.now() }); render(); },
     moveLater() { try { sessionStorage.setItem('bb-move-later', '1'); } catch (e) { /* stays */ } render(); }, // asks again next launch
     welcomeSkip() { setFlag(WELCOME_KEY); render(); },
     doc(el) { showDoc(el.dataset.k); },
